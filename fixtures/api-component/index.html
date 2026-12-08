@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>api-component fixture</title>
+<style>
+  /* Stands in for one of our own components. It exposes a small surface on
+     window, which is what the api driver calls into.
+
+     It exists so the api driver is executed by the gate. Without it that driver
+     is code nobody has ever run, and "the api driver works" would be a claim
+     resting on nothing. The real adapters call into real components; this one
+     calls into a fake whose cost is known in advance, which is the only way to
+     check that the phase boundaries line up with the work. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; color: #cfe0ea; }
+  body { font: 15px/1.6 system-ui, -apple-system, sans-serif; display: grid; place-items: center; }
+  .stage { display: grid; gap: 16px; justify-items: center; }
+  .tile {
+    width: 120px; height: 120px; border-radius: 18px;
+    background: linear-gradient(140deg, #2b6f8a, #7a3f6f);
+    animation: float 4s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .tile.dense { filter: blur(2px) saturate(160%); }
+  @keyframes float {
+    from { transform: translate3d(0, -12px, 0) scale(1); }
+    to   { transform: translate3d(0, 12px, 0) scale(1.06); }
+  }
+  #mode { color: #7e91a0; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="tile" id="tile"></div>
+  <div id="mode">mode: light</div>
+</div>
+<script>
+  // The animation is CSS, not requestAnimationFrame, so settle detection
+  // resolves instead of waiting out its timeout on every phase.
+  const tile = document.getElementById('tile');
+  const label = document.getElementById('mode');
+
+  function blockFor(ms) {
+    const end = performance.now() + ms;
+    let sink = 0;
+    while (performance.now() < end) { sink += Math.sqrt(sink + 1); }
+    return sink;
+  }
+
+  window.FBBDemo = {
+    version: 1,
+    mode: 'light',
+
+    // A mode switch that costs a known 300ms of main thread. The adapter marks
+    // this phase transient, and the gate checks the gap lands near 300ms.
+    setMode(next) {
+      window.__sink = blockFor(300);
+      this.mode = next;
+      tile.classList.toggle('dense', next === 'dense');
+      label.textContent = 'mode: ' + next;
+      return next;
+    },
+
+    // A steady window with no main thread work at all. Everything moving is
+    // moving on the compositor.
+    idle(ms) {
+      return new Promise((r) => setTimeout(r, ms));
+    },
+  };
+</script>
+</body>
+</html>

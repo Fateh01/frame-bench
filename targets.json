@@ -1,0 +1,49 @@
+{
+  "_comment": [
+    "Targets for a full batch. For a single URL you do not need this file at all,",
+    "use --target instead.",
+    "",
+    "Fields:",
+    "  label     name in the results file",
+    "  url       absolute URL, or a path relative to this folder which the",
+    "            built-in server will host",
+    "  mode      auto, api, actions, scroll, or idle. Default auto.",
+    "            auto tries api, then actions, then scroll, and returns INVALID",
+    "            if none of them can drive the page. idle is never chosen",
+    "            automatically and has to be named here.",
+    "  adapter   name of a file in adapters/, without the extension. api mode only.",
+    "  actions   declarative script, see README. actions mode only.",
+    "  idleMs    how long to watch, idle mode only. Default 8000.",
+    "  disabled  true to skip without deleting the entry",
+    "",
+    "Competitor targets stay empty until v2 passes its own gate. Publishing a",
+    "number about somebody else's work from a harness that has not proved itself",
+    "is how you lose the argument you are trying to win."
+  ],
+
+  "targets": [
+    {
+      "label": "vitrine",
+      "url": "../VITRINE.html",
+      "mode": "auto",
+      "disabled": true,
+      "_note": "Point this at wherever VITRINE.html actually lives, then set disabled to false. v1 gave it 0% dropped frames on 2026-08-25 with a trace identical to a blank page. npm run suite measures it without editing this file."
+    },
+    {
+      "label": "glass-typography",
+      "url": "../glass.html",
+      "mode": "api",
+      "adapter": "glass",
+      "disabled": true,
+      "_note": "Point this at wherever glass.html or glass-r1.html lives, then set disabled to false. adapters/glass.mjs drives it through window.Glass. npm run suite measures both builds without editing this file."
+    },
+    {
+      "label": "compositor-ladder-l4",
+      "url": "fixtures/heavy-compositor/l4.html",
+      "mode": "idle",
+      "idleMs": 10000,
+      "disabled": true,
+      "_note": "Enable this when you want the ladder in a normal batch rather than in the probe."
+    }
+  ]
+}

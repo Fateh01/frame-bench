@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heavy-compositor l1</title>
+<style>
+  /* GENERATED FILE. Edit generate.mjs and re-run npm run gen:fixtures.
+     Level 1: light blur
+     36 layers, blur 8px, layer opacity 0.35.
+
+     Zero JavaScript by design. Everything below is compositor and raster work.
+     Drive this with --mode idle. Auto-detection will refuse it, correctly,
+     because there is no scroll range and nothing to click. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #06070a; }
+
+  /* Something worth blurring. A flat colour under a backdrop-filter is much
+     cheaper than real detail, and would understate the cost. */
+  .bed {
+    position: fixed; inset: 0;
+    background:
+      repeating-linear-gradient(45deg, #12305a 0 18px, #0a1b33 18px 36px),
+      radial-gradient(circle at 20% 30%, #7a2f5f 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, #2f7a6a 0%, transparent 45%),
+      linear-gradient(160deg, #101425, #1d1030);
+  }
+  .bed::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, transparent 2px 5px);
+  }
+
+  .layer {
+    position: fixed;
+    inset: -12%;
+    border-radius: 40px;
+    will-change: transform;
+  }
+
+  @keyframes drift {
+    from { transform: translate3d(-6%, -4%, 0) scale(1.04); }
+    to   { transform: translate3d(6%, 4%, 0) scale(1.12); }
+  }
+
+  .tag {
+    position: fixed; left: 12px; bottom: 10px;
+    font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: rgba(255,255,255,.55);
+    z-index: 99;
+  }
+
+  .l0{background:hsl(0 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out 0s infinite alternate;}
+  .l1{background:hsl(29 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -0.47s infinite alternate;}
+  .l2{background:hsl(58 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -0.94s infinite alternate;}
+  .l3{background:hsl(87 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -1.41s infinite alternate;}
+  .l4{background:hsl(116 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -1.88s infinite alternate;}
+  .l5{background:hsl(145 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -2.35s infinite alternate;}
+  .l6{background:hsl(174 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -2.82s infinite alternate;}
+  .l7{background:hsl(203 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -3.29s infinite alternate;}
+  .l8{background:hsl(232 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -3.76s infinite alternate;}
+  .l9{background:hsl(261 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -4.23s infinite alternate;}
+  .l10{background:hsl(290 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -4.7s infinite alternate;}
+  .l11{background:hsl(319 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -5.17s infinite alternate;}
+  .l12{background:hsl(348 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -5.64s infinite alternate;}
+  .l13{background:hsl(17 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -6.11s infinite alternate;}
+  .l14{background:hsl(46 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -6.58s infinite alternate;}
+  .l15{background:hsl(75 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -7.05s infinite alternate;}
+  .l16{background:hsl(104 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -7.52s infinite alternate;}
+  .l17{background:hsl(133 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -7.99s infinite alternate;}
+  .l18{background:hsl(162 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -8.46s infinite alternate;}
+  .l19{background:hsl(191 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -8.93s infinite alternate;}
+  .l20{background:hsl(220 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -9.4s infinite alternate;}
+  .l21{background:hsl(249 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -9.87s infinite alternate;}
+  .l22{background:hsl(278 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -10.34s infinite alternate;}
+  .l23{background:hsl(307 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -10.81s infinite alternate;}
+  .l24{background:hsl(336 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -11.28s infinite alternate;}
+  .l25{background:hsl(5 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -11.75s infinite alternate;}
+  .l26{background:hsl(34 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -12.22s infinite alternate;}
+  .l27{background:hsl(63 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -12.69s infinite alternate;}
+  .l28{background:hsl(92 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -13.16s infinite alternate;}
+  .l29{background:hsl(121 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -13.63s infinite alternate;}
+  .l30{background:hsl(150 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -14.1s infinite alternate;}
+  .l31{background:hsl(179 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -14.57s infinite alternate;}
+  .l32{background:hsl(208 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.00s ease-in-out -15.04s infinite alternate;}
+  .l33{background:hsl(237 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 5.80s ease-in-out -15.51s infinite alternate;}
+  .l34{background:hsl(266 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 6.60s ease-in-out -15.98s infinite alternate;}
+  .l35{background:hsl(295 60% 50% / 0.10);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);opacity:0.35;animation:drift 7.40s ease-in-out -16.45s infinite alternate;}
+</style>
+</head>
+<body>
+<div class="bed"></div>
+<div class="layer l0"></div>
+<div class="layer l1"></div>
+<div class="layer l2"></div>
+<div class="layer l3"></div>
+<div class="layer l4"></div>
+<div class="layer l5"></div>
+<div class="layer l6"></div>
+<div class="layer l7"></div>
+<div class="layer l8"></div>
+<div class="layer l9"></div>
+<div class="layer l10"></div>
+<div class="layer l11"></div>
+<div class="layer l12"></div>
+<div class="layer l13"></div>
+<div class="layer l14"></div>
+<div class="layer l15"></div>
+<div class="layer l16"></div>
+<div class="layer l17"></div>
+<div class="layer l18"></div>
+<div class="layer l19"></div>
+<div class="layer l20"></div>
+<div class="layer l21"></div>
+<div class="layer l22"></div>
+<div class="layer l23"></div>
+<div class="layer l24"></div>
+<div class="layer l25"></div>
+<div class="layer l26"></div>
+<div class="layer l27"></div>
+<div class="layer l28"></div>
+<div class="layer l29"></div>
+<div class="layer l30"></div>
+<div class="layer l31"></div>
+<div class="layer l32"></div>
+<div class="layer l33"></div>
+<div class="layer l34"></div>
+<div class="layer l35"></div>
+<div class="tag">heavy-compositor l1 &middot; 36 layers &middot; blur 8px &middot; no JavaScript</div>
+</body>
+</html>

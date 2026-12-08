@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interactive fixture</title>
+<style>
+  /* Drives the action driver. Every verb the driver supports has something here
+     to act on, because a verb the gate never exercises is code nobody has run.
+
+     #block-300 blocks the main thread for a known 300ms, so the phase that
+     contains the click has to show a gap of about 300ms. If it does not, the
+     action driver is not measuring the action it dispatched.
+
+     The controls are position: fixed on purpose. Selectors are resolved to
+     viewport coordinates, so a control that scrolls out of view would be clicked
+     at a position where it no longer is. Keeping them pinned means the order of
+     actions in a script cannot silently break it.
+
+     The ambient animation is CSS, not requestAnimationFrame. A page that keeps
+     asking for frames never satisfies settle detection, and a gate that waits
+     out an eight second timeout on every settle is a gate nobody runs. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #0d1014; color: #d8dde4; }
+  body { font: 15px/1.6 system-ui, -apple-system, sans-serif; }
+
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    padding: 12px 14px;
+    background: #10151c; border-bottom: 1px solid #222c38;
+  }
+  button {
+    font: inherit; padding: 10px 16px; border-radius: 10px;
+    border: 1px solid #35414f; background: #1b222c; color: inherit; cursor: pointer;
+  }
+  input[type=range] { width: 220px; }
+  #readout { color: #7d8794; font-variant-numeric: tabular-nums; min-width: 16ch; }
+
+  .spinner {
+    position: fixed; right: 18px; bottom: 18px; z-index: 10;
+    width: 84px; height: 84px; border-radius: 18px;
+    background: linear-gradient(135deg, #2f6f8f, #6f3f8f);
+    animation: spin 3s linear infinite;
+    will-change: transform;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg) translate3d(0,0,0); }
+    to   { transform: rotate(360deg) translate3d(0,0,0); }
+  }
+
+  main { padding: 90px 16px 40px; display: grid; gap: 14px; }
+  .card {
+    padding: 22px; border-radius: 12px;
+    background: #141a22; border: 1px solid #1e2732;
+    transition: background 120ms linear;
+  }
+  .card:hover { background: #1c2530; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="block-300">Block 300ms</button>
+  <button id="block-60">Block 60ms</button>
+  <input type="range" id="slider" min="0" max="100" value="0">
+  <span id="readout">idle</span>
+</div>
+
+<div class="spinner"></div>
+
+<main id="list"></main>
+
+<script>
+  const readout = document.getElementById('readout');
+
+  function blockFor(ms) {
+    const end = performance.now() + ms;
+    let sink = 0;
+    while (performance.now() < end) { sink += Math.sqrt(sink + 1); }
+    return sink;
+  }
+
+  function wireBlock(id, ms) {
+    document.getElementById(id).addEventListener('click', () => {
+      const t0 = performance.now();
+      window.__sink = blockFor(ms);
+      readout.textContent = 'blocked ' + Math.round(performance.now() - t0) + 'ms';
+    });
+  }
+  wireBlock('block-300', 300);
+  wireBlock('block-60', 60);
+
+  // A slider whose every input event costs a little. A drag sends 60 of them,
+  // which is what makes the drag verb worth measuring at all.
+  let sliderEvents = 0;
+  document.getElementById('slider').addEventListener('input', (e) => {
+    sliderEvents++;
+    window.__sink = blockFor(3);
+    readout.textContent = 'slider ' + e.target.value + ' (' + sliderEvents + ' events)';
+  });
+
+  let keyEvents = 0;
+  document.addEventListener('keydown', (e) => {
+    keyEvents++;
+    readout.textContent = 'key ' + e.key + ' x' + keyEvents;
+  });
+
+  // Enough height for a scroll gesture to have somewhere to go.
+  let html = '';
+  for (let i = 1; i <= 60; i++) {
+    html += '<section class="card">card ' + i + ' of 60, hover changes the background</section>';
+  }
+  document.getElementById('list').innerHTML = html;
+
+  // Counters the gate reads back, so "the action was dispatched" is checked
+  // against the page rather than against the driver's own report of itself.
+  window.__fbbInteractive = {
+    sliderEvents: () => sliderEvents,
+    keyEvents: () => keyEvents,
+  };
+</script>
+</body>
+</html>

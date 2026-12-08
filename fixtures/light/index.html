@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>light fixture</title>
+<style>
+  /* Known-good. Static text, flat colours, no filters, no animation, no
+     JavaScript beyond the block that builds the rows.
+
+     The page is deliberately about 8,000px tall. A steady window needs to cover
+     at least 300 display frames to carry a dropped-frame percentage, which is
+     roughly 5 seconds, and the scroll driver moves at a fixed 900px/s. A shorter
+     page would come back INVALID: sample-too-small, which would be correct
+     behaviour and a useless fixture. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #0f1013; color: #d5d5dd; }
+  body { font: 15px/1.6 system-ui, -apple-system, sans-serif; }
+  header { padding: 24px 20px; border-bottom: 1px solid #23242b; }
+  h1 { margin: 0; font-size: 17px; }
+  .row {
+    padding: 18px 20px;
+    border-bottom: 1px solid #1b1c22;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .n { color: #5c6070; font-variant-numeric: tabular-nums; min-width: 4ch; }
+  .bar { height: 6px; background: #2a2c36; border-radius: 3px; flex: 1; }
+</style>
+</head>
+<body>
+<header><h1>light fixture, known-good control</h1></header>
+<div id="list"></div>
+<script>
+  // The only script on the page. It runs once, before first paint, and does
+  // nothing afterwards. 110 rows at roughly 61px each lands near 6,700px, which is about 7.4 seconds of travel.
+  const list = document.getElementById('list');
+  let html = '';
+  for (let i = 1; i <= 110; i++) {
+    html += '<div class="row"><span class="n">' + i + '</span>' +
+            '<span>row ' + i + ' of 110, static content</span>' +
+            '<span class="bar" style="width:' + (30 + (i % 50)) + '%"></span></div>';
+  }
+  list.innerHTML = html;
+</script>
+</body>
+</html>

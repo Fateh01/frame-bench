@@ -1,0 +1,782 @@
+{
+  "generatedAt": "2026-08-27T21:15:47.819Z",
+  "args": {
+    "headful": false,
+    "both": false,
+    "cpu": [
+      1
+    ],
+    "observeMs": 8000,
+    "softwareGl": false,
+    "out": null
+  },
+  "metas": {
+    "headless": {
+      "driver": "playwright",
+      "driverKind": "playwright",
+      "driverVersion": "1.56.0",
+      "browserBuild": "141.0.7390.37",
+      "executablePath": "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+      "headful": false,
+      "softwareGl": false,
+      "args": [
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-extensions",
+        "--disable-component-extensions-with-background-pages",
+        "--disable-background-networking",
+        "--disable-sync",
+        "--metrics-recording-only",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-features=CalculateNativeWinOcclusion,IntensiveWakeUpThrottling",
+        "--disable-ipc-flooding-protection",
+        "--force-color-profile=srgb",
+        "--disable-lcd-text",
+        "--hide-scrollbars",
+        "--no-sandbox",
+        "--disable-dev-shm-usage"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "level": 0,
+      "cpuRate": 1,
+      "windowMs": 8002,
+      "emulationOk": true,
+      "emulationProblems": [],
+      "calibrationMs": 27.7,
+      "protocolErrors": 0,
+      "drawFrameError": null,
+      "traceEvents": 389352,
+      "raf": {
+        "frameCount": 480,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.4,
+        "windowFrames": 480,
+        "fps": 59.98,
+        "missedFrames": 0,
+        "missedFramesInferred": 0,
+        "expectedFrames": 480,
+        "droppedPct": 0,
+        "droppedPctRaw": 0,
+        "sampleTooSmall": false,
+        "p50IntervalMs": 16.7,
+        "p95IntervalMs": 16.7,
+        "p99IntervalMs": 16.8,
+        "worstIntervalMs": 16.8,
+        "maxGapMs": 16.8
+      },
+      "drawframe": {
+        "frameCount": 480,
+        "droppedFrameSource": "compositor-dropped-frame-events",
+        "windowMs": 8002.4,
+        "windowFrames": 480,
+        "fps": 59.98,
+        "missedFrames": 0,
+        "missedFramesInferred": 0,
+        "expectedFrames": 480,
+        "droppedPct": 0,
+        "droppedPctRaw": 0,
+        "sampleTooSmall": false,
+        "p50IntervalMs": 16.66,
+        "p95IntervalMs": 16.88,
+        "p99IntervalMs": 17.18,
+        "worstIntervalMs": 18.14,
+        "maxGapMs": 18.14
+      },
+      "screencast": {
+        "frameCount": 481,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.4,
+        "windowFrames": 480,
+        "fps": 60.11,
+        "missedFrames": 0,
+        "missedFramesInferred": 0,
+        "expectedFrames": 481,
+        "droppedPct": 0,
+        "droppedPctRaw": 0,
+        "sampleTooSmall": false,
+        "p50IntervalMs": 16.65,
+        "p95IntervalMs": 17.68,
+        "p99IntervalMs": 18.38,
+        "worstIntervalMs": 19.63,
+        "maxGapMs": 19.63
+      },
+      "droppedFrameEvents": 0,
+      "drawCostMeanMs": 10.75,
+      "drawCostTotalMs": 5161.63,
+      "drawCostEvent": "DirectRenderer::DrawFrame",
+      "drawCostCount": 480,
+      "rasterMs": 0,
+      "topCosts": [
+        {
+          "name": "RunTask",
+          "count": 12038,
+          "totalMs": 5872.45,
+          "meanMs": 0.49
+        },
+        {
+          "name": "Graphics.Pipeline",
+          "count": 5284,
+          "totalMs": 5568.03,
+          "meanMs": 1.05
+        },
+        {
+          "name": "DisplayScheduler::OnBeginFrameDeadline",
+          "count": 480,
+          "totalMs": 5226.85,
+          "meanMs": 10.89
+        },
+        {
+          "name": "DisplayScheduler::DrawAndSwap",
+          "count": 480,
+          "totalMs": 5225.99,
+          "meanMs": 10.89
+        },
+        {
+          "name": "Display::DrawAndSwap",
+          "count": 480,
+          "totalMs": 5225.43,
+          "meanMs": 10.89
+        },
+        {
+          "name": "DirectRenderer::DrawFrame",
+          "count": 480,
+          "totalMs": 5161.63,
+          "meanMs": 10.75
+        },
+        {
+          "name": "DirectRenderer::DrawRenderPass",
+          "count": 960,
+          "totalMs": 4266.25,
+          "meanMs": 4.44
+        },
+        {
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "count": 212805,
+          "totalMs": 4112.16,
+          "meanMs": 0.02
+        },
+        {
+          "name": "ProxyImpl::ScheduledActionDraw",
+          "count": 480,
+          "totalMs": 158.33,
+          "meanMs": 0.33
+        },
+        {
+          "name": "MainFrame.Draw",
+          "count": 480,
+          "totalMs": 157.74,
+          "meanMs": 0.33
+        },
+        {
+          "name": "ProxyMain::BeginMainFrame",
+          "count": 480,
+          "totalMs": 151.75,
+          "meanMs": 0.32
+        },
+        {
+          "name": "LayerTreeHostImpl::PrepareToDraw",
+          "count": 480,
+          "totalMs": 66.22,
+          "meanMs": 0.14
+        }
+      ],
+      "longTaskCount": 0,
+      "headful": false
+    },
+    {
+      "level": 1,
+      "cpuRate": 1,
+      "windowMs": 8002,
+      "emulationOk": true,
+      "emulationProblems": [],
+      "calibrationMs": 22.5,
+      "protocolErrors": 0,
+      "drawFrameError": null,
+      "traceEvents": 22013,
+      "raf": {
+        "frameCount": 17,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.2,
+        "windowFrames": 480,
+        "fps": 2.12,
+        "missedFrames": 431,
+        "missedFramesInferred": 431,
+        "expectedFrames": 448,
+        "droppedPct": null,
+        "droppedPctRaw": 96.21,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 500,
+        "p95IntervalMs": 516.7,
+        "p99IntervalMs": 516.7,
+        "worstIntervalMs": 516.7,
+        "maxGapMs": 516.7
+      },
+      "drawframe": {
+        "frameCount": 17,
+        "droppedFrameSource": "compositor-dropped-frame-events",
+        "windowMs": 8002.2,
+        "windowFrames": 480,
+        "fps": 2.12,
+        "missedFrames": 453,
+        "missedFramesInferred": 431,
+        "expectedFrames": 470,
+        "droppedPct": 96.38,
+        "droppedPctRaw": 96.38,
+        "sampleTooSmall": false,
+        "p50IntervalMs": 496.77,
+        "p95IntervalMs": 528.09,
+        "p99IntervalMs": 528.09,
+        "worstIntervalMs": 528.09,
+        "maxGapMs": 528.09
+      },
+      "screencast": {
+        "frameCount": 16,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.2,
+        "windowFrames": 480,
+        "fps": 2,
+        "missedFrames": 432,
+        "missedFramesInferred": 432,
+        "expectedFrames": 448,
+        "droppedPct": null,
+        "droppedPctRaw": 96.43,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 502.15,
+        "p95IntervalMs": 525.87,
+        "p99IntervalMs": 525.87,
+        "worstIntervalMs": 525.87,
+        "maxGapMs": 525.87
+      },
+      "droppedFrameEvents": 453,
+      "drawCostMeanMs": 493.79,
+      "drawCostTotalMs": 7406.85,
+      "drawCostEvent": "DirectRenderer::DrawFrame",
+      "drawCostCount": 15,
+      "rasterMs": 0,
+      "topCosts": [
+        {
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "count": 7284,
+          "totalMs": 7763.25,
+          "meanMs": 1.07
+        },
+        {
+          "name": "RunTask",
+          "count": 553,
+          "totalMs": 7500,
+          "meanMs": 13.56
+        },
+        {
+          "name": "Graphics.Pipeline",
+          "count": 179,
+          "totalMs": 7448.76,
+          "meanMs": 41.61
+        },
+        {
+          "name": "DisplayScheduler::OnBeginFrameDeadline",
+          "count": 16,
+          "totalMs": 7410.55,
+          "meanMs": 463.16
+        },
+        {
+          "name": "DisplayScheduler::DrawAndSwap",
+          "count": 15,
+          "totalMs": 7410.5,
+          "meanMs": 494.03
+        },
+        {
+          "name": "Display::DrawAndSwap",
+          "count": 15,
+          "totalMs": 7410.47,
+          "meanMs": 494.03
+        },
+        {
+          "name": "DirectRenderer::DrawFrame",
+          "count": 15,
+          "totalMs": 7406.85,
+          "meanMs": 493.79
+        },
+        {
+          "name": "DirectRenderer::DrawRenderPass",
+          "count": 223,
+          "totalMs": 7403.78,
+          "meanMs": 33.2
+        },
+        {
+          "name": "ProxyMain::BeginMainFrame",
+          "count": 17,
+          "totalMs": 28.35,
+          "meanMs": 1.67
+        },
+        {
+          "name": "ProxyImpl::ScheduledActionDraw",
+          "count": 17,
+          "totalMs": 19.31,
+          "meanMs": 1.14
+        },
+        {
+          "name": "MainFrame.Draw",
+          "count": 17,
+          "totalMs": 19.27,
+          "meanMs": 1.13
+        },
+        {
+          "name": "Commit",
+          "count": 17,
+          "totalMs": 10.27,
+          "meanMs": 0.6
+        }
+      ],
+      "longTaskCount": 0,
+      "headful": false
+    },
+    {
+      "level": 2,
+      "cpuRate": 1,
+      "windowMs": 8001,
+      "emulationOk": true,
+      "emulationProblems": [],
+      "calibrationMs": 16,
+      "protocolErrors": 0,
+      "drawFrameError": null,
+      "traceEvents": 20077,
+      "raf": {
+        "frameCount": 14,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8001.4,
+        "windowFrames": 480,
+        "fps": 1.75,
+        "missedFrames": 397,
+        "missedFramesInferred": 397,
+        "expectedFrames": 411,
+        "droppedPct": null,
+        "droppedPctRaw": 96.59,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 533.3,
+        "p95IntervalMs": 566.7,
+        "p99IntervalMs": 566.7,
+        "worstIntervalMs": 566.7,
+        "maxGapMs": 566.7
+      },
+      "drawframe": {
+        "frameCount": 14,
+        "droppedFrameSource": "compositor-dropped-frame-events",
+        "windowMs": 8001.4,
+        "windowFrames": 480,
+        "fps": 1.75,
+        "missedFrames": 439,
+        "missedFramesInferred": 395,
+        "expectedFrames": 453,
+        "droppedPct": 96.91,
+        "droppedPctRaw": 96.91,
+        "sampleTooSmall": false,
+        "p50IntervalMs": 527.72,
+        "p95IntervalMs": 568.13,
+        "p99IntervalMs": 568.13,
+        "worstIntervalMs": 568.13,
+        "maxGapMs": 568.13
+      },
+      "screencast": {
+        "frameCount": 15,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8001.4,
+        "windowFrames": 480,
+        "fps": 1.87,
+        "missedFrames": 427,
+        "missedFramesInferred": 427,
+        "expectedFrames": 442,
+        "droppedPct": null,
+        "droppedPctRaw": 96.61,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 527.2,
+        "p95IntervalMs": 568.34,
+        "p99IntervalMs": 568.34,
+        "worstIntervalMs": 568.34,
+        "maxGapMs": 568.34
+      },
+      "droppedFrameEvents": 439,
+      "drawCostMeanMs": 522.47,
+      "drawCostTotalMs": 7314.63,
+      "drawCostEvent": "DirectRenderer::DrawFrame",
+      "drawCostCount": 14,
+      "rasterMs": 0,
+      "topCosts": [
+        {
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "count": 6827,
+          "totalMs": 7755.96,
+          "meanMs": 1.14
+        },
+        {
+          "name": "RunTask",
+          "count": 519,
+          "totalMs": 7388.96,
+          "meanMs": 14.24
+        },
+        {
+          "name": "Graphics.Pipeline",
+          "count": 174,
+          "totalMs": 7345.44,
+          "meanMs": 42.22
+        },
+        {
+          "name": "DisplayScheduler::OnBeginFrameDeadline",
+          "count": 15,
+          "totalMs": 7318.26,
+          "meanMs": 487.88
+        },
+        {
+          "name": "DisplayScheduler::DrawAndSwap",
+          "count": 14,
+          "totalMs": 7318.22,
+          "meanMs": 522.73
+        },
+        {
+          "name": "Display::DrawAndSwap",
+          "count": 14,
+          "totalMs": 7318.19,
+          "meanMs": 522.73
+        },
+        {
+          "name": "DirectRenderer::DrawFrame",
+          "count": 14,
+          "totalMs": 7314.63,
+          "meanMs": 522.47
+        },
+        {
+          "name": "DirectRenderer::DrawRenderPass",
+          "count": 209,
+          "totalMs": 7314.49,
+          "meanMs": 35
+        },
+        {
+          "name": "DelayBasedBeginFrameSource::OnTimerTick",
+          "count": 15,
+          "totalMs": 533.11,
+          "meanMs": 35.54
+        },
+        {
+          "name": "DisplayScheduler::BeginFrame",
+          "count": 15,
+          "totalMs": 530.04,
+          "meanMs": 35.34
+        },
+        {
+          "name": "ProxyMain::BeginMainFrame",
+          "count": 14,
+          "totalMs": 17.26,
+          "meanMs": 1.23
+        },
+        {
+          "name": "ProxyImpl::ScheduledActionDraw",
+          "count": 14,
+          "totalMs": 10.91,
+          "meanMs": 0.78
+        }
+      ],
+      "longTaskCount": 0,
+      "headful": false
+    },
+    {
+      "level": 3,
+      "cpuRate": 1,
+      "windowMs": 8003,
+      "emulationOk": true,
+      "emulationProblems": [],
+      "calibrationMs": 15.6,
+      "protocolErrors": 0,
+      "drawFrameError": null,
+      "traceEvents": 19598,
+      "raf": {
+        "frameCount": 14,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.7,
+        "windowFrames": 480,
+        "fps": 1.75,
+        "missedFrames": 444,
+        "missedFramesInferred": 444,
+        "expectedFrames": 458,
+        "droppedPct": null,
+        "droppedPctRaw": 96.94,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 566.7,
+        "p95IntervalMs": 1249.9,
+        "p99IntervalMs": 1249.9,
+        "worstIntervalMs": 1249.9,
+        "maxGapMs": 1249.9
+      },
+      "drawframe": {
+        "frameCount": 14,
+        "droppedFrameSource": "compositor-dropped-frame-events",
+        "windowMs": 8002.7,
+        "windowFrames": 480,
+        "fps": 1.75,
+        "missedFrames": 457,
+        "missedFramesInferred": 445,
+        "expectedFrames": 471,
+        "droppedPct": 97.03,
+        "droppedPctRaw": 97.03,
+        "sampleTooSmall": false,
+        "p50IntervalMs": 568.05,
+        "p95IntervalMs": 1240.11,
+        "p99IntervalMs": 1240.11,
+        "worstIntervalMs": 1240.11,
+        "maxGapMs": 1240.11
+      },
+      "screencast": {
+        "frameCount": 14,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.7,
+        "windowFrames": 480,
+        "fps": 1.75,
+        "missedFrames": 443,
+        "missedFramesInferred": 443,
+        "expectedFrames": 457,
+        "droppedPct": null,
+        "droppedPctRaw": 96.94,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 581.17,
+        "p95IntervalMs": 630.43,
+        "p99IntervalMs": 630.43,
+        "worstIntervalMs": 630.43,
+        "maxGapMs": 630.43
+      },
+      "droppedFrameEvents": 457,
+      "drawCostMeanMs": 583.63,
+      "drawCostTotalMs": 7587.14,
+      "drawCostEvent": "DirectRenderer::DrawFrame",
+      "drawCostCount": 13,
+      "rasterMs": 0,
+      "topCosts": [
+        {
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "count": 6391,
+          "totalMs": 7771.15,
+          "meanMs": 1.22
+        },
+        {
+          "name": "RunTask",
+          "count": 495,
+          "totalMs": 7658.69,
+          "meanMs": 15.47
+        },
+        {
+          "name": "Graphics.Pipeline",
+          "count": 161,
+          "totalMs": 7617.19,
+          "meanMs": 47.31
+        },
+        {
+          "name": "DisplayScheduler::OnBeginFrameDeadline",
+          "count": 14,
+          "totalMs": 7590.48,
+          "meanMs": 542.18
+        },
+        {
+          "name": "DisplayScheduler::DrawAndSwap",
+          "count": 13,
+          "totalMs": 7590.43,
+          "meanMs": 583.88
+        },
+        {
+          "name": "Display::DrawAndSwap",
+          "count": 13,
+          "totalMs": 7590.41,
+          "meanMs": 583.88
+        },
+        {
+          "name": "DirectRenderer::DrawRenderPass",
+          "count": 195,
+          "totalMs": 7588.89,
+          "meanMs": 38.92
+        },
+        {
+          "name": "DirectRenderer::DrawFrame",
+          "count": 13,
+          "totalMs": 7587.14,
+          "meanMs": 583.63
+        },
+        {
+          "name": "DelayBasedBeginFrameSource::OnTimerTick",
+          "count": 15,
+          "totalMs": 561.5,
+          "meanMs": 37.43
+        },
+        {
+          "name": "DisplayScheduler::BeginFrame",
+          "count": 15,
+          "totalMs": 555.31,
+          "meanMs": 37.02
+        },
+        {
+          "name": "ProxyMain::BeginMainFrame",
+          "count": 14,
+          "totalMs": 17.41,
+          "meanMs": 1.24
+        },
+        {
+          "name": "ProxyImpl::ScheduledActionDraw",
+          "count": 14,
+          "totalMs": 11.46,
+          "meanMs": 0.82
+        }
+      ],
+      "longTaskCount": 0,
+      "headful": false
+    },
+    {
+      "level": 4,
+      "cpuRate": 1,
+      "windowMs": 8002,
+      "emulationOk": true,
+      "emulationProblems": [],
+      "calibrationMs": 16.4,
+      "protocolErrors": 0,
+      "drawFrameError": null,
+      "traceEvents": 18254,
+      "raf": {
+        "frameCount": 11,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.1,
+        "windowFrames": 480,
+        "fps": 1.37,
+        "missedFrames": 419,
+        "missedFramesInferred": 419,
+        "expectedFrames": 430,
+        "droppedPct": null,
+        "droppedPctRaw": 97.44,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 633.3,
+        "p95IntervalMs": 1333.2,
+        "p99IntervalMs": 1333.2,
+        "worstIntervalMs": 1333.2,
+        "maxGapMs": 1333.2
+      },
+      "drawframe": {
+        "frameCount": 11,
+        "droppedFrameSource": "compositor-dropped-frame-events",
+        "windowMs": 8002.1,
+        "windowFrames": 480,
+        "fps": 1.37,
+        "missedFrames": 444,
+        "missedFramesInferred": 417,
+        "expectedFrames": 455,
+        "droppedPct": 97.58,
+        "droppedPctRaw": 97.58,
+        "sampleTooSmall": false,
+        "p50IntervalMs": 624.62,
+        "p95IntervalMs": 1326.97,
+        "p99IntervalMs": 1326.97,
+        "worstIntervalMs": 1326.97,
+        "maxGapMs": 1326.97
+      },
+      "screencast": {
+        "frameCount": 12,
+        "droppedFrameSource": "inferred-from-gaps",
+        "windowMs": 8002.1,
+        "windowFrames": 480,
+        "fps": 1.5,
+        "missedFrames": 415,
+        "missedFramesInferred": 415,
+        "expectedFrames": 427,
+        "droppedPct": null,
+        "droppedPctRaw": 97.19,
+        "sampleTooSmall": true,
+        "p50IntervalMs": 643.9,
+        "p95IntervalMs": 705.83,
+        "p99IntervalMs": 705.83,
+        "worstIntervalMs": 705.83,
+        "maxGapMs": 705.83
+      },
+      "droppedFrameEvents": 444,
+      "drawCostMeanMs": 647.25,
+      "drawCostTotalMs": 7119.74,
+      "drawCostEvent": "DirectRenderer::DrawFrame",
+      "drawCostCount": 11,
+      "rasterMs": 0,
+      "topCosts": [
+        {
+          "name": "SoftwareRenderer::DoDrawQuad",
+          "count": 5467,
+          "totalMs": 7803.19,
+          "meanMs": 1.43
+        },
+        {
+          "name": "RunTask",
+          "count": 423,
+          "totalMs": 7178.21,
+          "meanMs": 16.97
+        },
+        {
+          "name": "Graphics.Pipeline",
+          "count": 136,
+          "totalMs": 7144.3,
+          "meanMs": 52.53
+        },
+        {
+          "name": "DirectRenderer::DrawRenderPass",
+          "count": 167,
+          "totalMs": 7126.7,
+          "meanMs": 42.67
+        },
+        {
+          "name": "DisplayScheduler::OnBeginFrameDeadline",
+          "count": 11,
+          "totalMs": 7122.59,
+          "meanMs": 647.51
+        },
+        {
+          "name": "DisplayScheduler::DrawAndSwap",
+          "count": 11,
+          "totalMs": 7122.55,
+          "meanMs": 647.5
+        },
+        {
+          "name": "Display::DrawAndSwap",
+          "count": 11,
+          "totalMs": 7122.53,
+          "meanMs": 647.5
+        },
+        {
+          "name": "DirectRenderer::DrawFrame",
+          "count": 11,
+          "totalMs": 7119.74,
+          "meanMs": 647.25
+        },
+        {
+          "name": "ProxyMain::BeginMainFrame",
+          "count": 11,
+          "totalMs": 16.72,
+          "meanMs": 1.52
+        },
+        {
+          "name": "ProxyImpl::ScheduledActionDraw",
+          "count": 11,
+          "totalMs": 9.41,
+          "meanMs": 0.86
+        },
+        {
+          "name": "MainFrame.Draw",
+          "count": 11,
+          "totalMs": 9.37,
+          "meanMs": 0.85
+        },
+        {
+          "name": "Commit",
+          "count": 11,
+          "totalMs": 5.62,
+          "meanMs": 0.51
+        }
+      ],
+      "longTaskCount": 0,
+      "headful": false
+    }
+  ]
+}

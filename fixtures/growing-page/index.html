@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>growing-page fixture</title>
+<style>
+  /* The page gets taller while you scroll it.
+
+     content-visibility: auto tells the browser not to lay out a card until it is
+     near the viewport, and contain-intrinsic-size gives it a placeholder height
+     to use in the meantime. The placeholder here is 150px and the real card is
+     500px, so the document starts at roughly 3,000px and finishes around
+     10,000px as the cards render.
+
+     This is the fixture for the 72% traversal. The old scroll driver computed
+     scrollHeight minus clientHeight once per pass and stopped where the bottom
+     used to be. Coverage here has to come back at 98% or better. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #0e1211; color: #d2ded9; }
+  body { font: 15px/1.6 system-ui, -apple-system, sans-serif; }
+  header { padding: 24px 20px; border-bottom: 1px solid #1e2926; }
+  h1 { margin: 0; font-size: 17px; }
+  .card {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 150px;
+    min-height: 500px;
+    margin: 0;
+    padding: 20px;
+    border-bottom: 1px solid #1a2422;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .card p { margin: 0; color: #86968f; }
+  .swatch { height: 90px; border-radius: 8px; background: #1d2b27; }
+  #end { padding: 40px 20px; color: #6f7f79; }
+</style>
+</head>
+<body>
+<header><h1>growing-page fixture, coverage regression</h1></header>
+<div id="list"></div>
+<div id="end">bottom of the document</div>
+<script>
+  // Twenty cards. Built once, before first paint. Nothing runs after this.
+  const list = document.getElementById('list');
+  let html = '';
+  for (let i = 1; i <= 20; i++) {
+    html += '<section class="card"><strong>card ' + i + ' of 20</strong>' +
+            '<p>Laid out only when it comes near the viewport.</p>' +
+            '<div class="swatch"></div><div class="swatch"></div>' +
+            '<div class="swatch"></div><div class="swatch"></div></section>';
+  }
+  list.innerHTML = html;
+</script>
+</body>
+</html>

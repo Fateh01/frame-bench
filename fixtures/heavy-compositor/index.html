@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heavy-compositor ladder</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 28px; background: #0c0d11; color: #cfd4dd;
+         font: 15px/1.6 system-ui, -apple-system, sans-serif; }
+  a { color: #79b8ff; }
+  code { color: #9fd18a; }
+</style>
+</head>
+<body>
+<h1>heavy-compositor ladder</h1>
+<p>Five rungs, identical DOM and identical animation, 36 layers each. Only blur radius and layer
+opacity change. Drive them with <code>--mode idle</code>.</p>
+<ul>
+  <li><a href="l0.html">l0.html</a>: 36 layers, blur 0px, cheap twin, no blur, opaque layers</li>
+  <li><a href="l1.html">l1.html</a>: 36 layers, blur 8px, light blur</li>
+  <li><a href="l2.html">l2.html</a>: 36 layers, blur 20px, moderate blur</li>
+  <li><a href="l3.html">l3.html</a>: 36 layers, blur 40px, heavy blur</li>
+  <li><a href="l4.html">l4.html</a>: 36 layers, blur 64px, absurd, the FAIL rung</li>
+</ul>
+<p>l0 has to pass and l4 has to fail, on the same instrument in the same run.
+If both pass, the instrument is blind to compositor cost.</p>
+</body>
+</html>

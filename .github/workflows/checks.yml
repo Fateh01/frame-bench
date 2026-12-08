@@ -1,0 +1,17 @@
+# Browser-free checks on every push. Not the gate: GitHub's machines have no GPU
+# and no 60Hz display, so a gate result from them would mean nothing.
+name: checks
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run test:unit
+      - run: npm run check:fixtures

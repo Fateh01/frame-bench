@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heavy-mainthread fixture</title>
+<style>
+  /* Known-bad, main thread flavour. This is the fixture the old harness already
+     caught: 58 long tasks and 2,324ms of blocking. It stays because it is the
+     control that proves the main-thread instrument still works.
+
+     It has to FAIL on all four profiles, including desk at 1x. If it ever
+     passes on desk, the thresholds have drifted. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #17100f; color: #e8d5d2; }
+  body { font: 15px/1.6 system-ui, -apple-system, sans-serif; }
+  header { padding: 24px 20px; border-bottom: 1px solid #3a2320; }
+  h1 { margin: 0; font-size: 17px; }
+  .row { padding: 18px 20px; border-bottom: 1px solid #2a1a18; }
+  .box { height: 60px; background: #40201c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header><h1>heavy-mainthread fixture, known-bad control</h1></header>
+<div id="list"></div>
+<script>
+  const list = document.getElementById('list');
+  let html = '';
+  for (let i = 1; i <= 60; i++) {
+    html += '<div class="row"><div class="box"></div>block ' + i + '</div>';
+  }
+  list.innerHTML = html;
+
+  // Block the main thread for about 120ms, five times a second. Over an eight
+  // second scroll pass that is roughly 4,800ms of blocking against a 150ms
+  // threshold, so there is no ambiguity about the expected verdict.
+  //
+  // Busy-wait rather than a computed workload on purpose. The point of this
+  // fixture is a known, stable amount of main-thread occupation, not a
+  // realistic workload. Realism is what the compositor fixture and the real
+  // components are for.
+  function blockFor(ms) {
+    const end = performance.now() + ms;
+    // Reading a value inside the loop stops the optimiser removing it.
+    let sink = 0;
+    while (performance.now() < end) { sink += Math.sqrt(sink + 1); }
+    return sink;
+  }
+  setInterval(() => { window.__sink = blockFor(120); }, 200);
+</script>
+</body>
+</html>

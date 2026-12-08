@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>no-scroll fixture</title>
+<style>
+  /* One viewport, no scroll range, nothing to click, no API on window.
+     Nothing can drive this page, so the only correct outcome is
+     INVALID: no-driver. If this ever reports PASS, v2 has regressed to the
+     behaviour that produced six unpublishable verdicts on 2026-08-25. */
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #14141a;
+    color: #c8c8d0;
+    font: 15px/1.5 system-ui, -apple-system, sans-serif;
+  }
+  main { display: grid; place-items: center; height: 100%; padding: 24px; text-align: center; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 0; max-width: 34ch; color: #8a8a96; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Nothing to drive here</h1>
+    <p>No scroll range, no interactive elements, no exposed API. The expected result is INVALID with reason no-driver.</p>
+  </div>
+</main>
+</body>
+</html>
