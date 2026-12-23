@@ -139,7 +139,7 @@ seconds and a wrong refresh rate silently changes every number.
 | `light` fails on p95 by a couple of ms with under 3% dropped | The computer can't quite hold 60fps on a page with nothing in it. The gate prints a hint saying so. Close everything else and re-run. If it keeps happening, every number from that machine is pessimistic and none of them should be published. |
 | `light` fails on dropped frames or blocking | Something is genuinely wrong. Run the doctor. |
 | `heavy-mainthread` passes anywhere | The thresholds have drifted or the main-thread instrument is broken. Nothing else in the batch is trustworthy. |
-| `compositor-heavy` passes while `compositor-cheap` also passes | The instrument is blind to compositor cost. This is the finding METHODOLOGY section 5.4 covers. Do not publish a compositor claim. |
+| `compositor-heavy` passes while `compositor-cheap` also passes | Either your graphics chip is fast enough to draw the heavy page, or the bench can't see compositor cost on your machine. It can depend on which screen the window is on, that happened to me. METHODOLOGY section 5.4 has the details. Until it fails like it should, don't publish a compositor claim. |
 | `compositor-cheap` fails on p95 by a fraction of a ms with under 3% dropped | Same as `light` above: the machine is marginal. The gate prints the same hint. Seen on a 2-core cloud machine with no GPU, never on a Mac. |
 | `compositor-cheap` fails any other way | The fixture is wrong, not the harness. Re-run `npm run gen:fixtures` and `npm run check:fixtures`. |
 | `no-scroll` produces anything other than INVALID | The single most important behaviour in v2 has regressed. Stop and fix it before anything else. |

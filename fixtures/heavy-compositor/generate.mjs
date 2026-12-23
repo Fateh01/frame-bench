@@ -25,16 +25,20 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-// 36 layers, not 12. At 12, an M-series Mac at 60Hz drew even the top rung
-// without dropping frames, so the gate could no longer prove it sees compositor
-// cost. Measured 2026-12-09 at 60Hz: 12 layers passed, 24, 36 and 48 failed
-// with p95 near 67ms. 36 leaves room for GPUs faster than the one I tested on.
+// 60 layers. I had to raise this twice, because the top rung is only useful if
+// it really fails. 12 was too light (2026-12-09), so I went to 36. That held on
+// my MacBook's own screen but not on my external monitor, where the same Mac
+// drew it at 57fps and the gate failed three times out of four (2026-12-23).
+// On that monitor at 60Hz, three runs each: 36 layers dropped 7 to 12%, 48 and
+// 60 dropped 75%, and 60 layers with no blur dropped nothing.
+const LAYERS = 60;
+
 export const LEVELS = [
-  { level: 0, layers: 36, blur: 0, alpha: 1.0, saturate: 100, label: 'cheap twin, no blur, opaque layers' },
-  { level: 1, layers: 36, blur: 8, alpha: 0.35, saturate: 140, label: 'light blur' },
-  { level: 2, layers: 36, blur: 20, alpha: 0.35, saturate: 160, label: 'moderate blur' },
-  { level: 3, layers: 36, blur: 40, alpha: 0.35, saturate: 180, label: 'heavy blur' },
-  { level: 4, layers: 36, blur: 64, alpha: 0.35, saturate: 200, label: 'absurd, the FAIL rung' },
+  { level: 0, layers: LAYERS, blur: 0, alpha: 1.0, saturate: 100, label: 'cheap twin, no blur, opaque layers' },
+  { level: 1, layers: LAYERS, blur: 8, alpha: 0.35, saturate: 140, label: 'light blur' },
+  { level: 2, layers: LAYERS, blur: 20, alpha: 0.35, saturate: 160, label: 'moderate blur' },
+  { level: 3, layers: LAYERS, blur: 40, alpha: 0.35, saturate: 180, label: 'heavy blur' },
+  { level: 4, layers: LAYERS, blur: 64, alpha: 0.35, saturate: 200, label: 'absurd, the FAIL rung' },
 ];
 
 function layerCss(spec) {
@@ -156,7 +160,7 @@ function renderIndex() {
 </head>
 <body>
 <h1>heavy-compositor ladder</h1>
-<p>Five rungs, identical DOM and identical animation, 36 layers each. Only blur radius and layer
+<p>Five rungs, identical DOM and identical animation, ${LAYERS} layers each. Only blur radius and layer
 opacity change. Drive them with <code>--mode idle</code>.</p>
 <ul>
   ${rows}

@@ -14,14 +14,14 @@
 </head>
 <body>
 <h1>heavy-compositor ladder</h1>
-<p>Five rungs, identical DOM and identical animation, 36 layers each. Only blur radius and layer
+<p>Five rungs, identical DOM and identical animation, 60 layers each. Only blur radius and layer
 opacity change. Drive them with <code>--mode idle</code>.</p>
 <ul>
-  <li><a href="l0.html">l0.html</a>: 36 layers, blur 0px, cheap twin, no blur, opaque layers</li>
-  <li><a href="l1.html">l1.html</a>: 36 layers, blur 8px, light blur</li>
-  <li><a href="l2.html">l2.html</a>: 36 layers, blur 20px, moderate blur</li>
-  <li><a href="l3.html">l3.html</a>: 36 layers, blur 40px, heavy blur</li>
-  <li><a href="l4.html">l4.html</a>: 36 layers, blur 64px, absurd, the FAIL rung</li>
+  <li><a href="l0.html">l0.html</a>: 60 layers, blur 0px, cheap twin, no blur, opaque layers</li>
+  <li><a href="l1.html">l1.html</a>: 60 layers, blur 8px, light blur</li>
+  <li><a href="l2.html">l2.html</a>: 60 layers, blur 20px, moderate blur</li>
+  <li><a href="l3.html">l3.html</a>: 60 layers, blur 40px, heavy blur</li>
+  <li><a href="l4.html">l4.html</a>: 60 layers, blur 64px, absurd, the FAIL rung</li>
 </ul>
 <p>l0 has to pass and l4 has to fail, on the same instrument in the same run.
 If both pass, the instrument is blind to compositor cost.</p>

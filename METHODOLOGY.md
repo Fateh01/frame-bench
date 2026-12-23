@@ -293,10 +293,26 @@ instrument sees compositor cost. More layers at the same blur:
 | 36 | 67.0ms | FAIL |
 | 48 | 67.1ms | FAIL |
 
-The ladder now has 36 layers on every rung, so it still fails on GPUs faster
-than this one. On the same Mac, with the current counting, the gate's cheap
-rung (no blur) reads 0% dropped at a p95 of 17.3ms, and the heavy rung reads
-74.8% dropped at a p95 of 66.9ms, which is a page drawing at 15fps.
+So I moved the ladder to 36 layers. Those numbers all came from the MacBook's own
+screen, and that turned out to matter. On 2026-12-23 I ran the gate with the
+window on an external monitor, same Mac, also at 60Hz, and the heavy rung passed
+in three gates out of four. The Mac draws the same page much faster on that
+monitor. I didn't measure why. Three runs each on the monitor:
+
+| layers on the monitor | blur | dropped | p95 frame interval | verdict |
+|---|---|---|---|---|
+| 36 | 64px | 7.3 to 11.9% | 33.3ms | FAIL, but it passed in three gates that day |
+| 48 | 64px | 75.1% | 66.9ms | FAIL |
+| 60 | 64px | 75.0% | 67.0ms | FAIL |
+| 60 | none | 0% | 18.0ms | PASS |
+
+The ladder now has 60 layers on every rung. I ran the gate twice more, once per
+screen, and it passed both times. The heavy rung dropped 75.4% and 77.6%, and the
+cheap rung dropped 0.2% and 0.8%.
+
+What to take from this: the screen the window is on changes the result, even on
+the same machine at the same refresh rate. Only compare runs made on the same
+screen.
 
 **The limit that remains.** A fixed fixture is only heavy relative to the GPU
 running it. A fast enough GPU will pass the heavy rung, and the gate will fail
