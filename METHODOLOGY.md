@@ -47,7 +47,14 @@ A reason not on this list cannot be used. Adding one means editing
 
 `no-driver`, `no-scroll-range`, `sample-too-small`, `throttle-not-applied`,
 `protocol-error`, `target-error`, `never-drew-a-frame`,
-`coverage-below-minimum`, `emulation-not-applied`, `instrument-unavailable`.
+`coverage-below-minimum`, `emulation-not-applied`, `instrument-unavailable`,
+`display-faster-than-declared`.
+
+`display-faster-than-declared` is checked on every run, not only in the gate.
+Frames that arrive more than 20% faster than 16.667ms apart can only come from
+a faster display, because a page can draw slower than its screen but never
+faster. Each run opens its own browser window, and on a machine with more than
+one screen that window can open on a faster one than the gate used.
 
 ---
 

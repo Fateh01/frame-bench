@@ -19,6 +19,18 @@
 
 const STEADY_MS = 6500; // clears the 300-display-frame floor with room to spare
 
+// WAIT FOR THE FRAME THAT SHOWS THE CHANGE
+//
+// A transient phase closes when its call resolves. Both builds resolve before
+// the frame that draws the result, and that frame is where new geometry is
+// uploaded and a new shader is compiled. On 2026-12-22 r2's commitDepth
+// resolved in 13.8ms with one frame in the window, and the bench reported
+// nothing to judge. Every transient now waits two frames after the call, so
+// the first frame drawn with the change is inside the window. This applies to
+// both builds, so the A/B stays fair; numbers from before this change are not
+// comparable with numbers after it.
+const DRAWN = 'await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));';
+
 // PHASE PARITY
 //
 // One adapter drives both glass.html and glass-r1.html, and every phase here
@@ -92,7 +104,7 @@ export default {
       // from the same place on every run, whatever the tier detector chose.
       name: 'mode-fidelity',
       kind: 'transient',
-      expression: 'await window.Glass.setMode("fidelity"); return window.Glass.config.mode;',
+      expression: 'await window.Glass.setMode("fidelity"); ' + DRAWN + ' return window.Glass.config.mode;',
     },
     {
       name: 'depth-drag-fidelity',
@@ -104,12 +116,12 @@ export default {
       name: 'commit-depth',
       kind: 'transient',
       expression:
-        'const d = (window.Glass.config && window.Glass.config.depth) || 0.2; await window.Glass.commitDepth(d * 1.25); return window.Glass.config.depth;',
+        'const d = (window.Glass.config && window.Glass.config.depth) || 0.2; await window.Glass.commitDepth(d * 1.25); ' + DRAWN + ' return window.Glass.config.depth;',
     },
     {
       name: 'mode-performance',
       kind: 'transient',
-      expression: 'await window.Glass.setMode("performance"); return window.Glass.config.mode;',
+      expression: 'await window.Glass.setMode("performance"); ' + DRAWN + ' return window.Glass.config.mode;',
     },
     {
       // The same drag on the cheaper mode. Adaptive degradation is a deliberate

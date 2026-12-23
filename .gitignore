@@ -10,3 +10,7 @@ targets-local/
 
 # old v2 archive from 2026-08-28, superseded by the files in this folder
 bench-v2.zip
+
+# old copies I keep around while working, and my screenshots
+_to_delete/
+Screenshot*.png

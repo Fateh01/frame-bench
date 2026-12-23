@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Frame Budget Bench v2, command line entry point.
+// Frame Bench, command line entry point.
 //
 // Everything runs from this one command. The static server starts itself, so
 // there is no second terminal window and no targets.json to edit for a single
@@ -103,7 +103,7 @@ function parseArgs(argv) {
 }
 
 const HELP = `
-Frame Budget Bench v2
+Frame Bench
 
   node bench.mjs [flags]
 

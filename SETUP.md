@@ -150,6 +150,7 @@ seconds and a wrong refresh rate silently changes every number.
 | `touch-fallback` gap over 300ms | A touch gesture that scrolls nothing is being discovered inside the measured window again, and its dead time is being counted as a stall. Every touch-profile scroll result is inflated by about a second. |
 | `same file in both slots` fails | Run-to-run noise on this machine is bigger than the differences you'd be claiming. No comparison from it means anything. |
 | `throttle scales` fails | CPU throttling isn't applying, so every profile difference in the batch is imaginary. Each profile is sampled three times and the median compared, so one noisy reading shouldn't trip it. If it fails twice in a row, believe it. |
+| a run says `INVALID: display-faster-than-declared` | That run's window opened on a screen faster than 60Hz, usually a second monitor. Set every connected screen to 60Hz, or unplug the extra one, and run again. On an Android phone, set Motion smoothness to Standard. |
 | `display cadence` fails | The display isn't running at 60Hz, so every frame figure is measured against the wrong clock. The line names the rate it saw. On a Mac with a 120Hz screen, set it to 60Hz in System Settings, Displays, Refresh rate. |
 
 ---

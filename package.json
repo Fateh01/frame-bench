@@ -1,5 +1,5 @@
 {
-  "name": "frame-budget-bench",
+  "name": "frame-bench",
   "version": "2.0.0",
   "description": "Frame budget measurement harness. Reports a verdict only on what it actually measured.",
   "type": "module",
