@@ -57,40 +57,18 @@ const ASSETS = [
     note: 'Scrolling template. Auto-selection should pick the scroll driver.',
   },
   {
-    label: 'glass-baseline',
-    source: path.join(BAG, 'glass', 'glass.html'),
+    label: 'balloon',
+    source: path.join(BAG, 'balloon', 'balloon.html'),
     mode: 'api',
-    adapter: 'glass',
-    readback: {
-      tier: "document.getElementById('s_tier') && document.getElementById('s_tier').textContent",
-      mode: "document.getElementById('s_mode') && document.getElementById('s_mode').textContent",
-    },
+    adapter: 'balloon',
+    readback: { report: 'window.Balloon && Balloon.report && JSON.stringify(Balloon.report())' },
   },
   {
-    label: 'glass-r1',
-    source: path.join(BAG, 'glass', 'glass-r1.html'),
-    mode: 'api',
-    adapter: 'glass',
-    readback: {
-      tier: "document.getElementById('s_tier') && document.getElementById('s_tier').textContent",
-      mode: "document.getElementById('s_mode') && document.getElementById('s_mode').textContent",
-    },
-  },
-  {
-    // Deliberate control, not a product claim.
-    //
-    // The same file as glass-r1, watched for ten seconds after load instead of
-    // driven. I expected this to show a component doing nothing, because the
-    // engine is demand-driven. The 2026-08-28 smoke run showed the opposite:
-    // 96.5% dropped, 890ms blocking, worst frame 550ms, on desk at 1x. The ten
-    // seconds after load are not idle at all, they are construction: fonts
-    // arriving and glyphs tessellating well after the load event has fired.
-    //
-    // So this cell measures the cost of the page existing, which the load
-    // window misses entirely (cold-load reported 2ms blocking on the same run).
-    // Keep it. It is the number a visitor experiences before touching anything.
-    label: 'glass-r1-untouched-control',
-    source: path.join(BAG, 'glass', 'glass-r1.html'),
+    // The same file, left alone for ten seconds after load. It should draw
+    // nothing once the word is up, so this shows what the page costs just by
+    // being there, which a load window can miss.
+    label: 'balloon-untouched',
+    source: path.join(BAG, 'balloon', 'balloon.html'),
     mode: 'idle',
     idleMs: 10000,
   },

@@ -279,7 +279,7 @@ frame-bench/
 
   adapters/
     demo.mjs                   worked example, drives the api-component fixture
-    glass.mjs                  drives Volumetric Glass Typography through window.Glass
+    balloon.mjs                drives Balloon Type through window.Balloon
 
   fixtures/
     blank.html                 control page for the 1x calibration baseline

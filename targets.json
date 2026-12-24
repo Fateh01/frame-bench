@@ -30,12 +30,12 @@
       "_note": "Point this at wherever VITRINE.html actually lives, then set disabled to false. v1 gave it 0% dropped frames on 2026-08-25 with a trace identical to a blank page. npm run suite measures it without editing this file."
     },
     {
-      "label": "glass-typography",
-      "url": "../glass.html",
+      "label": "balloon",
+      "url": "../balloon.html",
       "mode": "api",
-      "adapter": "glass",
+      "adapter": "balloon",
       "disabled": true,
-      "_note": "Point this at wherever glass.html or glass-r1.html lives, then set disabled to false. adapters/glass.mjs drives it through window.Glass. npm run suite measures both builds without editing this file."
+      "_note": "Point this at wherever balloon.html lives, then set disabled to false. adapters/balloon.mjs drives it through window.Balloon. npm run suite measures it without editing this file."
     },
     {
       "label": "compositor-ladder-l4",

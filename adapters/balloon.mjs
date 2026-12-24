@@ -7,14 +7,11 @@
 // which open in fidelity, so an old build and a new one can run in the
 // same batch, phase for phase.
 //
-// Numbers from this version do not line up with older Balloon results or
-// with the glass adapters: the phases are different.
+// Numbers from this version do not line up with Balloon results from before
+// 24 December 2026: the phases are different.
 //
-// Ready and settle come from glass.mjs, where the reasons are written down.
 // The page draws nothing while idle, so every steady phase has to keep
 // changing something for its whole window.
-
-import glass from './glass.mjs';
 
 const STEADY_MS = 6500;
 // A call resolves before its result is on screen. Two frames later it is,
@@ -34,9 +31,28 @@ const drive = (body) => `
 `;
 
 export default {
-  ...glass,
   id: 'balloon',
-  ready: glass.ready.replace(/window\.Glass\b/g, 'window.Balloon'),
+
+  // Ready means built and drawn, not loaded. window.Balloon exists as soon as
+  // the script has run, long before the font has arrived. s_tris is the page's
+  // own triangle count, so once it is above zero a word has been drawn.
+  ready: `
+    (function () {
+      if (typeof window.Balloon !== 'object' || typeof window.Balloon.previewDepth !== 'function') return false;
+      var el = document.getElementById('s_tris');
+      if (!el) return false;
+      var n = parseInt(String(el.textContent).replace(/[^0-9]/g, ''), 10);
+      return Number.isFinite(n) && n > 0;
+    })()
+  `,
+  readyTimeoutMs: 60000,
+
+  // Ready is not quiet. After the word is up the page fetches more fonts, and
+  // that would land in the first phase. So wait until it has asked for no
+  // frames for a full second.
+  settleMs: 1000,
+  settleTimeoutMs: 30000,
+
   detect:
     'typeof window.Balloon === "object" && typeof window.Balloon.setView === "function" && typeof window.BALLOON_CONFIG === "object"',
   phases: [

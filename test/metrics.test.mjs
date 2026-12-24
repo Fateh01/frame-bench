@@ -31,7 +31,7 @@ test('a clean 60fps window reports zero dropped frames', () => {
 });
 
 test('a window shorter than the floor refuses to report a percentage', () => {
-  // This is the glass regression: 31 frames in 517ms reported "0% dropped".
+  // This is a mistake from my first runs: 31 frames in 517ms reported "0% dropped".
   const frames = evenFrames(31, 16.7);
   const m = analyseFrames(frames, 517);
   assert.equal(m.sampleTooSmall, true);

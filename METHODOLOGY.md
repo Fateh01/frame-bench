@@ -147,7 +147,7 @@ That distinction matters and I got it wrong first: a page presenting 90 frames i
 ten seconds has an enormous sample, and an observed-frame floor would have
 thrown it out. The worse a component performs, the more likely an observed-frame
 floor is to excuse it. The case the floor exists to kill is still killed: the
-2026-08-25 glass runs measured 517ms, which is 31 display frames, far under.
+2026-08-25 letter runs measured 517ms, which is 31 display frames, far under.
 
 ---
 
@@ -346,7 +346,7 @@ the page or the protocol, not copied from what was requested.
 
 **Byte accounting.** Resource timing reports zero bytes for any cross-origin
 response without a `Timing-Allow-Origin` header, which is why the 2026-08-25
-glass runs reported `jsBytes: 0` while loading three.js from unpkg, and why the
+letter runs reported `jsBytes: 0` while loading three.js from unpkg, and why the
 same file measured 44KB on one profile and 88KB on another. The browser always
 knows the real number, so v2 asks the browser instead of asking the page.
 Requests still in flight when the window closes are counted separately rather
