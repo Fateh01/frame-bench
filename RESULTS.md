@@ -1,6 +1,8 @@
 # Results
 
-Every bench run I kept, newest first. Made by `node tools/results.mjs`.
+Every bench run since 2026-12-01, newest first, whether it passed or not. Made
+by `node tools/results.mjs`. The runs before that were from when I was still
+building the bench.
 
 Each number is the middle one of the runs, with the worst in brackets. The
 limits: while something moves, 5% or fewer dropped frames, 95% of frames
@@ -17,7 +19,9 @@ result. It is not a pass and not a fail.
 |---|---|
 | balloon-next | The first Balloon with my own renderer. It became Balloon |
 | balloon-old, balloon | Balloon while it still used three.js |
-| glass-published, glass-r1 | The glass text on my GitHub, glass-type |
+| balloon-now | Balloon as it is on GitHub |
+| thickness-, camera-, before and after | Balloon around one change: the thickness slider, then the camera |
+| glass-published, glass-r1 | The glass text I published before Balloon |
 | glass-baseline, glass-before | That glass text before I made it faster |
 | glass-r2, glass-r2b, glass-r2b-fixed | Steps between that glass text and Balloon, never published |
 | vitrine | VITRINE.html |
@@ -26,197 +30,54 @@ result. It is not a pass and not a fail.
 
 ## All runs
 
-| When (UTC) | Run | What | Where | Result |
-|---|---|---|---|---|
-| 2026-12-24 04:05 | 2026-12-24-e0onxsg8 | balloon-old | phone | FAIL |
-| 2026-12-24 04:05 | 2026-12-24-e0onxsg8 | balloon-next | phone | PASS |
-| 2026-12-23 12:33 | 2026-12-23-kmuru8e7 | light-60 | Mac, desk | PASS |
-| 2026-12-23 12:33 | 2026-12-23-kmuru8e7 | heavy-36 | Mac, desk | FAIL |
-| 2026-12-23 12:33 | 2026-12-23-kmuru8e7 | heavy-48 | Mac, desk | FAIL |
-| 2026-12-23 12:33 | 2026-12-23-kmuru8e7 | heavy-60 | Mac, desk | FAIL |
-| 2026-12-23 12:04 | 2026-12-23-jkhg2gzf | fixtures/heavy-compositor/l4.html | Mac, desk | FAIL |
-| 2026-12-23 12:02 | 2026-12-23-3bwxbyag | fixtures/heavy-compositor/l4.html | Mac, desk | FAIL |
-| 2026-12-23 08:47 | 2026-12-23-s660lawg | glass-published | phone | FAIL |
-| 2026-12-23 08:47 | 2026-12-23-s660lawg | balloon | phone | FAIL |
-| 2026-12-22 12:40 | 2026-12-22-36lyfz1m | glass-published | Mac, desk | PASS |
-| 2026-12-22 12:40 | 2026-12-22-36lyfz1m | glass-published | Mac, mid | PASS |
-| 2026-12-22 12:40 | 2026-12-22-36lyfz1m | glass-published | Mac, low | PASS |
-| 2026-12-22 12:40 | 2026-12-22-36lyfz1m | balloon | Mac, desk | PASS |
-| 2026-12-22 12:40 | 2026-12-22-36lyfz1m | balloon | Mac, mid | PASS |
-| 2026-12-22 12:40 | 2026-12-22-36lyfz1m | balloon | Mac, low | PASS |
-| 2026-12-22 12:36 | 2026-12-22-4eksw2oh | glass-published | phone | FAIL |
-| 2026-12-22 12:36 | 2026-12-22-4eksw2oh | balloon | phone | FAIL |
-| 2026-12-22 07:35 | 2026-12-22-7en1ecqt | glass-published | Mac, desk | PASS |
-| 2026-12-22 07:35 | 2026-12-22-7en1ecqt | glass-published | Mac, mid | PASS |
-| 2026-12-22 07:35 | 2026-12-22-7en1ecqt | glass-published | Mac, low | PASS |
-| 2026-12-22 07:35 | 2026-12-22-7en1ecqt | balloon | Mac, desk | PASS |
-| 2026-12-22 07:35 | 2026-12-22-7en1ecqt | balloon | Mac, mid | PASS |
-| 2026-12-22 07:35 | 2026-12-22-7en1ecqt | balloon | Mac, low | PASS |
-| 2026-12-22 07:35 | 2026-12-22-flxrgzrn | glass-published | phone | FAIL |
-| 2026-12-22 07:35 | 2026-12-22-flxrgzrn | balloon | phone | FAIL |
-| 2026-12-22 07:11 | 2026-12-22-wg3wkrlm | glass-published | phone | FAIL |
-| 2026-12-22 07:11 | 2026-12-22-wg3wkrlm | balloon | phone | FAIL |
-| 2026-12-22 07:09 | 2026-12-22-j1k1d097 | glass-published | Mac, desk | PASS |
-| 2026-12-22 07:09 | 2026-12-22-j1k1d097 | glass-published | Mac, mid | PASS |
-| 2026-12-22 07:09 | 2026-12-22-j1k1d097 | glass-published | Mac, low | PASS |
-| 2026-12-22 07:09 | 2026-12-22-j1k1d097 | balloon | Mac, desk | PASS |
-| 2026-12-22 07:09 | 2026-12-22-j1k1d097 | balloon | Mac, mid | PASS |
-| 2026-12-22 07:09 | 2026-12-22-j1k1d097 | balloon | Mac, low | PASS |
-| 2026-12-22 06:44 | 2026-12-22-mrsaldmr | glass-published | Mac, desk | PASS |
-| 2026-12-22 06:44 | 2026-12-22-mrsaldmr | glass-published | Mac, mid | PASS |
-| 2026-12-22 06:44 | 2026-12-22-mrsaldmr | glass-published | Mac, low | PASS |
-| 2026-12-22 06:44 | 2026-12-22-mrsaldmr | glass-r2b | Mac, desk | PASS |
-| 2026-12-22 06:44 | 2026-12-22-mrsaldmr | glass-r2b | Mac, mid | PASS |
-| 2026-12-22 06:44 | 2026-12-22-mrsaldmr | glass-r2b | Mac, low | PASS |
-| 2026-12-22 06:34 | 2026-12-22-fa9z7fdi | glass-r2b | phone | FAIL |
-| 2026-12-22 06:34 | 2026-12-22-fa9z7fdi | glass-r2b-fixed | phone | FAIL |
-| 2026-12-22 06:10 | 2026-12-22-ls6vdeq8 | glass-r2b | phone | INVALID |
-| 2026-12-22 06:10 | 2026-12-22-ls6vdeq8 | glass-r2b-fixed | phone | INVALID |
-| 2026-12-22 05:55 | 2026-12-22-7x0t6g5p | glass-published | Mac, desk | PASS |
-| 2026-12-22 05:55 | 2026-12-22-7x0t6g5p | glass-published | Mac, mid | PASS |
-| 2026-12-22 05:55 | 2026-12-22-7x0t6g5p | glass-published | Mac, low | PASS |
-| 2026-12-22 05:55 | 2026-12-22-7x0t6g5p | glass-r2b | Mac, desk | FAIL |
-| 2026-12-22 05:55 | 2026-12-22-7x0t6g5p | glass-r2b | Mac, mid | FAIL |
-| 2026-12-22 05:55 | 2026-12-22-7x0t6g5p | glass-r2b | Mac, low | FAIL |
-| 2026-12-22 05:51 | 2026-12-22-pqpwx9r5 | glass-r2b | phone | INVALID |
-| 2026-12-22 05:51 | 2026-12-22-pqpwx9r5 | glass-r2b-fixed | phone | INVALID |
-| 2026-12-22 04:36 | 2026-12-22-9sni3j8d | glass-published | Mac, desk | PASS |
-| 2026-12-22 04:36 | 2026-12-22-9sni3j8d | glass-published | Mac, mid | PASS |
-| 2026-12-22 04:36 | 2026-12-22-9sni3j8d | glass-published | Mac, low | PASS |
-| 2026-12-22 04:36 | 2026-12-22-9sni3j8d | glass-r2b | Mac, desk | PASS |
-| 2026-12-22 04:36 | 2026-12-22-9sni3j8d | glass-r2b | Mac, mid | PASS |
-| 2026-12-22 04:36 | 2026-12-22-9sni3j8d | glass-r2b | Mac, low | PASS |
-| 2026-12-22 04:31 | 2026-12-22-gwubefwy | glass-r2b | phone | PASS |
-| 2026-12-22 04:31 | 2026-12-22-gwubefwy | glass-r2b-fixed | phone | FAIL |
-| 2026-12-22 04:12 | 2026-12-22-7scn0x8b | glass-r2b | phone | PASS |
-| 2026-12-22 04:12 | 2026-12-22-7scn0x8b | glass-r2b-fixed | phone | PASS |
-| 2026-12-22 02:31 | 2026-12-22-rg0nfwql | glass-published | phone | FAIL |
-| 2026-12-22 02:31 | 2026-12-22-rg0nfwql | glass-r2b | phone | FAIL |
-| 2026-12-22 02:27 | 2026-12-22-zk7ijkp5 | glass-published | phone | INVALID |
-| 2026-12-22 02:27 | 2026-12-22-zk7ijkp5 | glass-r2b | phone | INVALID |
-| 2026-12-22 02:15 | 2026-12-22-p1sitxll | glass-published | Mac, desk | PASS |
-| 2026-12-22 02:15 | 2026-12-22-p1sitxll | glass-published | Mac, mid | PASS |
-| 2026-12-22 02:15 | 2026-12-22-p1sitxll | glass-published | Mac, low | PASS |
-| 2026-12-22 02:15 | 2026-12-22-p1sitxll | glass-r2b | Mac, desk | PASS |
-| 2026-12-22 02:15 | 2026-12-22-p1sitxll | glass-r2b | Mac, mid | FAIL |
-| 2026-12-22 02:15 | 2026-12-22-p1sitxll | glass-r2b | Mac, low | FAIL |
-| 2026-12-22 00:38 | 2026-12-22-9hbpem34 | glass-published | Mac, desk | PASS |
-| 2026-12-22 00:38 | 2026-12-22-9hbpem34 | glass-published | Mac, mid | PASS |
-| 2026-12-22 00:38 | 2026-12-22-9hbpem34 | glass-published | Mac, low | PASS |
-| 2026-12-22 00:38 | 2026-12-22-9hbpem34 | glass-r2 | Mac, desk | PASS |
-| 2026-12-22 00:38 | 2026-12-22-9hbpem34 | glass-r2 | Mac, mid | PASS |
-| 2026-12-22 00:38 | 2026-12-22-9hbpem34 | glass-r2 | Mac, low | PASS |
-| 2026-12-22 00:27 | 2026-12-22-rgnho7la | glass-published | Mac, desk | PASS |
-| 2026-12-22 00:27 | 2026-12-22-rgnho7la | glass-published | Mac, mid | PASS |
-| 2026-12-22 00:27 | 2026-12-22-rgnho7la | glass-published | Mac, low | PASS |
-| 2026-12-22 00:27 | 2026-12-22-rgnho7la | glass-r2 | Mac, desk | PASS |
-| 2026-12-22 00:27 | 2026-12-22-rgnho7la | glass-r2 | Mac, mid | PASS |
-| 2026-12-22 00:27 | 2026-12-22-rgnho7la | glass-r2 | Mac, low | PASS |
-| 2026-12-22 00:20 | 2026-12-22-eupzl9ac | glass-published | phone | FAIL |
-| 2026-12-22 00:20 | 2026-12-22-eupzl9ac | glass-r2 | phone | FAIL |
-| 2026-12-21 23:34 | 2026-12-21-c87xofbw | glass-published | phone | FAIL |
-| 2026-12-21 23:34 | 2026-12-21-c87xofbw | glass-before | phone | FAIL |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | scroll-off | Mac, desk | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | scroll-off | Mac, mid | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | scroll-off | Mac, low | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | scroll-rgb | Mac, desk | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | scroll-rgb | Mac, mid | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | scroll-rgb | Mac, low | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-off | Mac, desk | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-off | Mac, mid | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-off | Mac, low | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-on | Mac, desk | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-on | Mac, mid | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-on | Mac, low | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-rgb | Mac, desk | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-rgb | Mac, mid | PASS |
-| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | big-rgb | Mac, low | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-off | Mac, desk | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-off | Mac, mid | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-off | Mac, low | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-on | Mac, desk | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-on | Mac, mid | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-on | Mac, low | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-rgb | Mac, desk | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-rgb | Mac, mid | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | idle-rgb | Mac, low | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-off | Mac, desk | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-off | Mac, mid | INVALID |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-off | Mac, low | INVALID |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-on | Mac, desk | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-on | Mac, mid | INVALID |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-on | Mac, low | INVALID |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-rgb | Mac, desk | PASS |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-rgb | Mac, mid | INVALID |
-| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | scroll-rgb | Mac, low | INVALID |
-| 2026-12-09 15:13 | 2026-12-09-0cawb67n | targets-local/vitrine.html | Mac, desk | FAIL |
-| 2026-12-09 15:13 | 2026-12-09-0cawb67n | targets-local/vitrine.html | Mac, ios-specs | PASS |
-| 2026-12-09 15:13 | 2026-12-09-0cawb67n | targets-local/vitrine.html | Mac, mid | FAIL |
-| 2026-12-09 15:13 | 2026-12-09-0cawb67n | targets-local/vitrine.html | Mac, low | PASS |
-| 2026-12-09 14:32 | 2026-12-09-1c0cnswp | targets-local/vitrine.html | Mac, desk | PASS |
-| 2026-12-09 14:32 | 2026-12-09-1c0cnswp | targets-local/vitrine.html | Mac, ios-specs | FAIL |
-| 2026-12-09 14:32 | 2026-12-09-1c0cnswp | targets-local/vitrine.html | Mac, mid | FAIL |
-| 2026-12-09 14:32 | 2026-12-09-1c0cnswp | targets-local/vitrine.html | Mac, low | FAIL |
-| 2026-12-09 14:18 | 2026-12-09-5qoxlsl2 | targets-local/vitrine.html | Mac, desk | PASS |
-| 2026-12-09 14:18 | 2026-12-09-5qoxlsl2 | targets-local/vitrine.html | Mac, ios-specs | FAIL |
-| 2026-12-09 14:18 | 2026-12-09-5qoxlsl2 | targets-local/vitrine.html | Mac, mid | FAIL |
-| 2026-12-09 14:18 | 2026-12-09-5qoxlsl2 | targets-local/vitrine.html | Mac, low | FAIL |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | vitrine | Mac, desk | FAIL |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | vitrine | Mac, ios-specs | FAIL |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | vitrine | Mac, mid | FAIL |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | vitrine | Mac, low | FAIL |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-baseline | Mac, desk | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-baseline | Mac, ios-specs | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-baseline | Mac, mid | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-baseline | Mac, low | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1 | Mac, desk | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1 | Mac, ios-specs | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1 | Mac, mid | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1 | Mac, low | PASS |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1-untouched-control | Mac, desk | INVALID |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1-untouched-control | Mac, ios-specs | INVALID |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1-untouched-control | Mac, mid | INVALID |
-| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | glass-r1-untouched-control | Mac, low | INVALID |
-| 2026-12-09 11:18 | 2026-12-09-6tkp986z | l0-control | Mac, desk | PASS |
-| 2026-12-09 11:18 | 2026-12-09-6tkp986z | l4-12layers | Mac, desk | PASS |
-| 2026-12-09 11:18 | 2026-12-09-6tkp986z | l4-24layers | Mac, desk | FAIL |
-| 2026-12-09 11:18 | 2026-12-09-6tkp986z | l4-36layers | Mac, desk | FAIL |
-| 2026-12-09 11:18 | 2026-12-09-6tkp986z | l4-48layers | Mac, desk | FAIL |
-| 2026-12-09 11:13 | 2026-12-09-1vmgx087 | l0-control | Mac, desk | PASS |
-| 2026-12-09 11:13 | 2026-12-09-1vmgx087 | l4-12layers | Mac, desk | PASS |
-| 2026-12-09 11:13 | 2026-12-09-1vmgx087 | l4-24layers | Mac, desk | FAIL |
-| 2026-12-09 11:13 | 2026-12-09-1vmgx087 | l4-36layers | Mac, desk | FAIL |
-| 2026-12-09 11:13 | 2026-12-09-1vmgx087 | l4-48layers | Mac, desk | FAIL |
-| 2026-12-08 17:58 | 2026-12-08-tvbh52y4 | l0-control | Mac, desk | PASS |
-| 2026-12-08 17:58 | 2026-12-08-tvbh52y4 | l4-12layers | Mac, desk | PASS |
-| 2026-12-08 17:58 | 2026-12-08-tvbh52y4 | l4-24layers | Mac, desk | FAIL |
-| 2026-12-08 17:58 | 2026-12-08-tvbh52y4 | l4-36layers | Mac, desk | FAIL |
-| 2026-12-08 17:58 | 2026-12-08-tvbh52y4 | l4-48layers | Mac, desk | FAIL |
-| 2026-08-28 11:50 | 2026-08-28-zwfx6isl | vitrine | Mac, desk | FAIL |
-| 2026-08-28 11:42 | 2026-08-28-xtow8j50 | fixtures/light/ | Mac, desk | PASS |
-| 2026-08-28 11:19 | 2026-08-28-zmgti4dy | vitrine | Mac, desk | FAIL |
-| 2026-08-28 11:19 | 2026-08-28-zmgti4dy | glass-baseline | Mac, desk | PASS |
-| 2026-08-28 11:19 | 2026-08-28-zmgti4dy | glass-r1 | Mac, desk | PASS |
-| 2026-08-28 11:19 | 2026-08-28-zmgti4dy | glass-r1-untouched-control | Mac, desk | FAIL |
-| 2026-08-28 11:17 | 2026-08-28-nh9i90gb | vitrine | Mac, desk | FAIL |
-| 2026-08-28 11:17 | 2026-08-28-nh9i90gb | glass-baseline | Mac, desk | FAIL |
-| 2026-08-28 11:17 | 2026-08-28-nh9i90gb | glass-r1 | Mac, desk | FAIL |
-| 2026-08-28 11:17 | 2026-08-28-nh9i90gb | glass-r1-untouched-control | Mac, desk | FAIL |
-| 2026-08-28 10:41 | 2026-08-28-8dg16m1m | vitrine | Mac, desk | FAIL |
-| 2026-08-28 10:41 | 2026-08-28-8dg16m1m | glass-baseline | Mac, desk | FAIL |
-| 2026-08-28 10:41 | 2026-08-28-8dg16m1m | glass-r1 | Mac, desk | FAIL |
-| 2026-08-28 10:41 | 2026-08-28-8dg16m1m | glass-r1-untouched-control | Mac, desk | PASS |
-| 2026-08-28 10:18 | 2026-08-28-jues8rlz | vitrine | Mac, desk | FAIL |
-| 2026-08-28 10:18 | 2026-08-28-jues8rlz | glass-baseline | Mac, desk | INVALID |
-| 2026-08-28 10:18 | 2026-08-28-jues8rlz | glass-r1 | Mac, desk | INVALID |
-| 2026-08-28 10:18 | 2026-08-28-jues8rlz | glass-r1-idle-control | Mac, desk | FAIL |
-| 2026-08-28 09:59 | 2026-08-28-ore14so5 | fixtures/light/ | Mac, desk | PASS |
+| When (UTC) | Run | Where | Result |
+|---|---|---|---|
+| 2026-12-24 08:04 | 2026-12-24-r6owqq3w | phone | camera-before FAIL, camera-after PASS |
+| 2026-12-24 07:11 | 2026-12-24-acvhud0i | phone | thickness-before PASS, thickness-after PASS |
+| 2026-12-24 04:05 | 2026-12-24-e0onxsg8 | phone | balloon-old FAIL, balloon-next PASS |
+| 2026-12-23 12:33 | 2026-12-23-kmuru8e7 | Mac | light-60 PASS (desk), heavy-36 FAIL (desk), heavy-48 FAIL (desk), heavy-60 FAIL (desk) |
+| 2026-12-23 12:04 | 2026-12-23-jkhg2gzf | Mac | fixtures/heavy-compositor/l4.html FAIL (desk) |
+| 2026-12-23 12:02 | 2026-12-23-3bwxbyag | Mac | fixtures/heavy-compositor/l4.html FAIL (desk) |
+| 2026-12-23 08:47 | 2026-12-23-s660lawg | phone | glass-published FAIL, balloon FAIL |
+| 2026-12-22 12:40 | 2026-12-22-36lyfz1m | Mac | glass-published PASS (desk, mid, low), balloon PASS (desk, mid, low) |
+| 2026-12-22 12:36 | 2026-12-22-4eksw2oh | phone | glass-published FAIL, balloon FAIL |
+| 2026-12-22 07:35 | 2026-12-22-7en1ecqt | Mac | glass-published PASS (desk, mid, low), balloon PASS (desk, mid, low) |
+| 2026-12-22 07:35 | 2026-12-22-flxrgzrn | phone | glass-published FAIL, balloon FAIL |
+| 2026-12-22 07:11 | 2026-12-22-wg3wkrlm | phone | glass-published FAIL, balloon FAIL |
+| 2026-12-22 07:09 | 2026-12-22-j1k1d097 | Mac | glass-published PASS (desk, mid, low), balloon PASS (desk, mid, low) |
+| 2026-12-22 06:44 | 2026-12-22-mrsaldmr | Mac | glass-published PASS (desk, mid, low), glass-r2b PASS (desk, mid, low) |
+| 2026-12-22 06:34 | 2026-12-22-fa9z7fdi | phone | glass-r2b FAIL, glass-r2b-fixed FAIL |
+| 2026-12-22 06:10 | 2026-12-22-ls6vdeq8 | phone | glass-r2b INVALID, glass-r2b-fixed INVALID |
+| 2026-12-22 05:55 | 2026-12-22-7x0t6g5p | Mac | glass-published PASS (desk, mid, low), glass-r2b FAIL (desk, mid, low) |
+| 2026-12-22 05:51 | 2026-12-22-pqpwx9r5 | phone | glass-r2b INVALID, glass-r2b-fixed INVALID |
+| 2026-12-22 04:36 | 2026-12-22-9sni3j8d | Mac | glass-published PASS (desk, mid, low), glass-r2b PASS (desk, mid, low) |
+| 2026-12-22 04:31 | 2026-12-22-gwubefwy | phone | glass-r2b PASS, glass-r2b-fixed FAIL |
+| 2026-12-22 04:12 | 2026-12-22-7scn0x8b | phone | glass-r2b PASS, glass-r2b-fixed PASS |
+| 2026-12-22 02:31 | 2026-12-22-rg0nfwql | phone | glass-published FAIL, glass-r2b FAIL |
+| 2026-12-22 02:27 | 2026-12-22-zk7ijkp5 | phone | glass-published INVALID, glass-r2b INVALID |
+| 2026-12-22 02:15 | 2026-12-22-p1sitxll | Mac | glass-published PASS (desk, mid, low), glass-r2b PASS (desk), glass-r2b FAIL (mid, low) |
+| 2026-12-22 00:38 | 2026-12-22-9hbpem34 | Mac | glass-published PASS (desk, mid, low), glass-r2 PASS (desk, mid, low) |
+| 2026-12-22 00:27 | 2026-12-22-rgnho7la | Mac | glass-published PASS (desk, mid, low), glass-r2 PASS (desk, mid, low) |
+| 2026-12-22 00:20 | 2026-12-22-eupzl9ac | phone | glass-published FAIL, glass-r2 FAIL |
+| 2026-12-21 23:34 | 2026-12-21-c87xofbw | phone | glass-published FAIL, glass-before FAIL |
+| 2026-12-09 23:26 | 2026-12-09-j14z9wqf | Mac | scroll-off PASS (desk, mid, low), scroll-rgb PASS (desk, mid, low), big-off PASS (desk, mid, low), big-on PASS (desk, mid, low), big-rgb PASS (desk, mid, low) |
+| 2026-12-09 23:10 | 2026-12-09-3ql0l6hr | Mac | idle-off PASS (desk, mid, low), idle-on PASS (desk, mid, low), idle-rgb PASS (desk, mid, low), scroll-off PASS (desk), scroll-off INVALID (mid, low), scroll-on PASS (desk), scroll-on INVALID (mid, low), scroll-rgb PASS (desk), scroll-rgb INVALID (mid, low) |
+| 2026-12-09 15:13 | 2026-12-09-0cawb67n | Mac | targets-local/vitrine.html FAIL (desk, mid), targets-local/vitrine.html PASS (ios-specs, low) |
+| 2026-12-09 14:32 | 2026-12-09-1c0cnswp | Mac | targets-local/vitrine.html PASS (desk), targets-local/vitrine.html FAIL (ios-specs, mid, low) |
+| 2026-12-09 14:18 | 2026-12-09-5qoxlsl2 | Mac | targets-local/vitrine.html PASS (desk), targets-local/vitrine.html FAIL (ios-specs, mid, low) |
+| 2026-12-09 13:19 | 2026-12-09-wvcd1d5h | Mac | vitrine FAIL (desk, ios-specs, mid, low), glass-baseline PASS (desk, ios-specs, mid, low), glass-r1 PASS (desk, ios-specs, mid, low), glass-r1-untouched-control INVALID (desk, ios-specs, mid, low) |
+| 2026-12-09 11:18 | 2026-12-09-6tkp986z | Mac | l0-control PASS (desk), l4-12layers PASS (desk), l4-24layers FAIL (desk), l4-36layers FAIL (desk), l4-48layers FAIL (desk) |
+| 2026-12-09 11:13 | 2026-12-09-1vmgx087 | Mac | l0-control PASS (desk), l4-12layers PASS (desk), l4-24layers FAIL (desk), l4-36layers FAIL (desk), l4-48layers FAIL (desk) |
+| 2026-12-08 17:58 | 2026-12-08-tvbh52y4 | Mac | l0-control PASS (desk), l4-12layers PASS (desk), l4-24layers FAIL (desk), l4-36layers FAIL (desk), l4-48layers FAIL (desk) |
 
 ## Control checks
 
 Before a real run the bench tests itself on one page that has to pass and
 others that have to fail. If this says FAILED, the runs around it are not
 worth much.
+
+<details>
+<summary>All control checks</summary>
 
 <!-- newest check below this line -->
 - 2026-12-23 12:43, 2026-12-23-9ioua605: passed
@@ -248,11 +109,78 @@ worth much.
 - 2026-12-09 12:23, 2026-12-09-i9py0hx9: passed
 - 2026-12-09 12:20, 2026-12-09-5evg4ox5: FAILED, light/desk should be MEASURED PASS, got MEASURED FAIL
 
+</details>
+
 ## Details
+
+Click a run to open it.
 
 <!-- newest details below this line -->
 
-### 2026-12-24-e0onxsg8
+<details>
+<summary>2026-12-24-r6owqq3w, phone: camera-before FAIL, camera-after PASS</summary>
+
+2026-12-24 08:04 UTC, Chrome 159.0.8154.112
+
+**camera-before, phone: FAIL** (3 of 3 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 83.3 (150.1) | 83.3 (150.1) | 25 (184) |
+| thickness-drag | 2 FAIL, 1 PASS | 0.26 | 20.01 (20.07) | 33.3 | 0 |
+| thickness-release | PASS | - | 79.79 (111.09) | 79.79 (111.09) | 0 |
+| turn-first | PASS | - | 16.7 | 16.7 | 0 |
+| turn-drag | PASS | 0 | 19.49 (19.65) | 22.27 (22.91) | 0 |
+| rest-after-turn | PASS | - | 16.7 | 16.7 | 0 |
+| new-word | PASS | - | 33.3 (33.4) | 33.3 (33.4) | 0 |
+
+**camera-after, phone: PASS** (3 of 3 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 50 (66.7) | 50 (66.7) | 1 (23) |
+| thickness-drag | PASS | 0.26 (0.51) | 18.9 (19.53) | 33.3 (37.67) | 0 |
+| thickness-release | PASS | - | 83.11 (88.2) | 83.11 (88.2) | 0 |
+| turn-first | PASS | - | 16.7 (16.8) | 16.7 (16.8) | 0 |
+| turn-drag | PASS | 0.26 | 19.37 (19.38) | 26.08 (28.08) | 0 |
+| rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
+| new-word | PASS | - | 33.3 (33.4) | 33.3 (33.4) | 0 |
+
+</details>
+
+<details>
+<summary>2026-12-24-acvhud0i, phone: thickness-before PASS, thickness-after PASS</summary>
+
+2026-12-24 07:11 UTC, Chrome 159.0.8154.112
+
+**thickness-before, phone: PASS** (3 of 3 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 83.4 (166.6) | 83.4 (166.6) | 46 (147) |
+| thickness-drag | PASS | 0.26 (0.51) | 18.87 (19.5) | 33.4 | 0 |
+| thickness-release | PASS | - | 101.83 (127.03) | 101.83 (127.03) | 0 |
+| turn-first | PASS | - | 16.7 (16.8) | 16.7 (16.8) | 0 |
+| turn-drag | PASS | 0 (0.51) | 18.97 (19.25) | 22.59 (27.99) | 0 |
+| rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
+| new-word | PASS | - | 16.8 (33.3) | 16.8 (33.3) | 0 |
+
+**thickness-after, phone: PASS** (3 of 3 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 50 (66.7) | 50 (66.7) | 19 |
+| thickness-drag | PASS | 0 (0.26) | 19.04 (19.31) | 24.71 (33.3) | 0 |
+| thickness-release | PASS | - | 69.83 (89.92) | 69.83 (89.92) | 0 |
+| turn-first | PASS | - | 16.7 | 16.7 | 0 |
+| turn-drag | PASS | 0 | 19.36 (19.57) | 21.98 (24.17) | 0 |
+| rest-after-turn | PASS | - | 16.7 (16.8) | 16.8 | 0 |
+| new-word | PASS | - | 16.7 (33.3) | 16.7 (33.3) | 0 |
+
+</details>
+
+<details>
+<summary>2026-12-24-e0onxsg8, phone: balloon-old FAIL, balloon-next PASS</summary>
 
 2026-12-24 04:05 UTC, Chrome 159.0.8154.112
 
@@ -280,8 +208,10 @@ worth much.
 | rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
 | new-word | PASS | - | 33.4 (50) | 33.4 (50) | 0 |
 
+</details>
 
-### 2026-12-23-kmuru8e7
+<details>
+<summary>2026-12-23-kmuru8e7, Mac: light-60 PASS (desk), heavy-36 FAIL (desk), heavy-48 FAIL (desk), heavy-60 FAIL (desk)</summary>
 
 2026-12-23 12:33 UTC, Chrome 151.0.7922.34
 
@@ -313,8 +243,10 @@ worth much.
 | cold-load | NOT-APPLICABLE | - | - | - | 0 |
 | idle-observe | FAIL | 75 (75.05) | 67.01 (67.03) | 119.01 (132.59) | 0 |
 
+</details>
 
-### 2026-12-23-jkhg2gzf
+<details>
+<summary>2026-12-23-jkhg2gzf, Mac: fixtures/heavy-compositor/l4.html FAIL (desk)</summary>
 
 2026-12-23 12:04 UTC, Chrome 151.0.7922.34
 
@@ -325,8 +257,10 @@ worth much.
 | cold-load | NOT-APPLICABLE | - | - | - | 0 |
 | idle-observe | FAIL | 74.95 (75.26) | 66.95 | 178.66 (466.7) | 0 |
 
+</details>
 
-### 2026-12-23-3bwxbyag
+<details>
+<summary>2026-12-23-3bwxbyag, Mac: fixtures/heavy-compositor/l4.html FAIL (desk)</summary>
 
 2026-12-23 12:02 UTC, Chrome 151.0.7922.34
 
@@ -337,8 +271,10 @@ worth much.
 | cold-load | NOT-APPLICABLE | - | - | - | 0 |
 | idle-observe | FAIL | 75.37 (76.36) | 67.14 (67.59) | 233.32 (506.4) | 0 |
 
+</details>
 
-### 2026-12-23-s660lawg
+<details>
+<summary>2026-12-23-s660lawg, phone: glass-published FAIL, balloon FAIL</summary>
 
 2026-12-23 08:47 UTC, Chrome 159.0.8154.112
 
@@ -369,8 +305,10 @@ worth much.
 | turn-drag-fidelity | 2 FAIL, 1 PASS | 1.27 (1.52) | 22.11 (23.41) | 35.77 (42.72) | 0 |
 | rest-after-turn | PASS | - | 16.7 (16.8) | 16.8 (33.3) | 0 |
 
+</details>
 
-### 2026-12-22-36lyfz1m
+<details>
+<summary>2026-12-22-36lyfz1m, Mac: glass-published PASS (desk, mid, low), balloon PASS (desk, mid, low)</summary>
 
 2026-12-22 12:40 UTC, Chrome 151.0.7922.34
 
@@ -455,8 +393,10 @@ worth much.
 | turn-drag-fidelity | PASS | 0 | 17.54 (17.6) | 17.7 | 0 |
 | rest-after-turn | PASS | - | 17.6 (17.7) | 17.7 | 0 |
 
+</details>
 
-### 2026-12-22-4eksw2oh
+<details>
+<summary>2026-12-22-4eksw2oh, phone: glass-published FAIL, balloon FAIL</summary>
 
 2026-12-22 12:36 UTC, Chrome 159.0.8154.112
 
@@ -487,8 +427,10 @@ worth much.
 | turn-drag-fidelity | 1 PASS, 2 FAIL | 0.76 (3) | 22.75 (22.83) | 33.3 (34.98) | 0 |
 | rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
 
+</details>
 
-### 2026-12-22-7en1ecqt
+<details>
+<summary>2026-12-22-7en1ecqt, Mac: glass-published PASS (desk, mid, low), balloon PASS (desk, mid, low)</summary>
 
 2026-12-22 07:35 UTC, Chrome 151.0.7922.34
 
@@ -573,8 +515,10 @@ worth much.
 | turn-drag-fidelity | PASS | 0 | 17.6 | 17.7 (18.7) | 0 |
 | rest-after-turn | PASS | - | 17.5 (17.7) | 17.6 (17.7) | 0 |
 
+</details>
 
-### 2026-12-22-flxrgzrn
+<details>
+<summary>2026-12-22-flxrgzrn, phone: glass-published FAIL, balloon FAIL</summary>
 
 2026-12-22 07:35 UTC, Chrome 159.0.8154.112
 
@@ -605,8 +549,10 @@ worth much.
 | turn-drag-fidelity | 2 FAIL, 1 PASS | 0.26 (0.51) | 22.47 (22.74) | 25.19 (33.89) | 0 |
 | rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
 
+</details>
 
-### 2026-12-22-wg3wkrlm
+<details>
+<summary>2026-12-22-wg3wkrlm, phone: glass-published FAIL, balloon FAIL</summary>
 
 2026-12-22 07:11 UTC, Chrome 159.0.8154.112
 
@@ -637,8 +583,10 @@ worth much.
 | turn-drag-fidelity | 1 PASS, 2 FAIL | 0.76 (2.78) | 21.24 (23.07) | 33.3 (37.28) | 0 |
 | rest-after-turn | PASS | - | 16.7 (16.8) | 16.8 | 0 |
 
+</details>
 
-### 2026-12-22-j1k1d097
+<details>
+<summary>2026-12-22-j1k1d097, Mac: glass-published PASS (desk, mid, low), balloon PASS (desk, mid, low)</summary>
 
 2026-12-22 07:09 UTC, Chrome 151.0.7922.34
 
@@ -723,8 +671,10 @@ worth much.
 | turn-drag-fidelity | PASS | 0 | 17.6 (18.31) | 17.8 (18.7) | 0 |
 | rest-after-turn | PASS | - | 17.6 (18.2) | 17.6 (18.5) | 0 |
 
+</details>
 
-### 2026-12-22-mrsaldmr
+<details>
+<summary>2026-12-22-mrsaldmr, Mac: glass-published PASS (desk, mid, low), glass-r2b PASS (desk, mid, low)</summary>
 
 2026-12-22 06:44 UTC, Chrome 151.0.7922.34
 
@@ -809,8 +759,10 @@ worth much.
 | turn-drag-fidelity | PASS | 0 | 17.8 (17.91) | 18.7 (18.94) | 0 |
 | rest-after-turn | PASS | - | 17.5 (17.6) | 17.6 | 0 |
 
+</details>
 
-### 2026-12-22-fa9z7fdi
+<details>
+<summary>2026-12-22-fa9z7fdi, phone: glass-r2b FAIL, glass-r2b-fixed FAIL</summary>
 
 2026-12-22 06:34 UTC, Chrome 159.0.8154.112
 
@@ -846,8 +798,10 @@ worth much.
 | turn-drag-fidelity | 2 FAIL, 1 PASS | 2.55 (2.82) | 20.32 (20.33) | 40.02 (41.17) | 0 |
 | rest-after-turn | PASS | - | 16.7 (16.8) | 16.8 | 0 |
 
+</details>
 
-### 2026-12-22-ls6vdeq8
+<details>
+<summary>2026-12-22-ls6vdeq8, phone: glass-r2b INVALID, glass-r2b-fixed INVALID</summary>
 
 2026-12-22 06:10 UTC, Chrome 159.0.8154.112
 
@@ -859,8 +813,10 @@ Not measured because: never-drew-a-frame
 
 Not measured because: never-drew-a-frame
 
+</details>
 
-### 2026-12-22-7x0t6g5p
+<details>
+<summary>2026-12-22-7x0t6g5p, Mac: glass-published PASS (desk, mid, low), glass-r2b FAIL (desk, mid, low)</summary>
 
 2026-12-22 05:55 UTC, Chrome 151.0.7922.34
 
@@ -945,8 +901,10 @@ Not measured because: never-drew-a-frame
 | turn-drag-fidelity | PASS | 0 | 17.86 (18.13) | 18.74 (21.2) | 0 |
 | rest-after-turn | PASS | - | 17.6 | 17.6 (17.7) | 0 |
 
+</details>
 
-### 2026-12-22-pqpwx9r5
+<details>
+<summary>2026-12-22-pqpwx9r5, phone: glass-r2b INVALID, glass-r2b-fixed INVALID</summary>
 
 2026-12-22 05:51 UTC, Chrome 159.0.8154.112
 
@@ -958,8 +916,10 @@ Not measured because: never-drew-a-frame
 
 Not measured because: never-drew-a-frame
 
+</details>
 
-### 2026-12-22-9sni3j8d
+<details>
+<summary>2026-12-22-9sni3j8d, Mac: glass-published PASS (desk, mid, low), glass-r2b PASS (desk, mid, low)</summary>
 
 2026-12-22 04:36 UTC, Chrome 151.0.7922.34
 
@@ -1044,8 +1004,10 @@ Not measured because: never-drew-a-frame
 | turn-drag-fidelity | PASS | 0 | 17.52 (17.53) | 17.7 | 0 |
 | rest-after-turn | PASS | - | 17.6 | 17.6 (17.7) | 0 |
 
+</details>
 
-### 2026-12-22-gwubefwy
+<details>
+<summary>2026-12-22-gwubefwy, phone: glass-r2b PASS, glass-r2b-fixed FAIL</summary>
 
 2026-12-22 04:31 UTC, Chrome 159.0.8154.107
 
@@ -1081,8 +1043,10 @@ Not measured because: never-drew-a-frame
 | turn-drag-fidelity | 2 PASS, 1 FAIL | 0.26 (3.54) | 18.25 (22.03) | 33.4 (36.19) | 0 |
 | rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
 
+</details>
 
-### 2026-12-22-7scn0x8b
+<details>
+<summary>2026-12-22-7scn0x8b, phone: glass-r2b PASS, glass-r2b-fixed PASS</summary>
 
 2026-12-22 04:12 UTC, Chrome 159.0.8154.107
 
@@ -1118,8 +1082,10 @@ Not measured because: never-drew-a-frame
 | turn-drag-fidelity | PASS | 0.51 (0.77) | 17.97 (19.3) | 35.22 (45.19) | 0 |
 | rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
 
+</details>
 
-### 2026-12-22-rg0nfwql
+<details>
+<summary>2026-12-22-rg0nfwql, phone: glass-published FAIL, glass-r2b FAIL</summary>
 
 2026-12-22 02:31 UTC, Chrome 159.0.8154.107
 
@@ -1149,8 +1115,10 @@ Not measured because: never-drew-a-frame
 | mode-fidelity-turned | PASS | - | 16.7 | 16.7 | 0 |
 | turn-drag-fidelity | PASS | 1.53 (2.55) | 18.12 (19.49) | 50 | 0 |
 
+</details>
 
-### 2026-12-22-zk7ijkp5
+<details>
+<summary>2026-12-22-zk7ijkp5, phone: glass-published INVALID, glass-r2b INVALID</summary>
 
 2026-12-22 02:27 UTC, Chrome 159.0.8154.107
 
@@ -1162,8 +1130,10 @@ Not measured because: display-faster-than-declared
 
 Not measured because: display-faster-than-declared
 
+</details>
 
-### 2026-12-22-p1sitxll
+<details>
+<summary>2026-12-22-p1sitxll, Mac: glass-published PASS (desk, mid, low), glass-r2b PASS (desk), glass-r2b FAIL (mid, low)</summary>
 
 2026-12-22 02:15 UTC, Chrome 151.0.7922.34
 
@@ -1245,8 +1215,10 @@ Not measured because: display-faster-than-declared
 | mode-fidelity-turned | PASS | - | 16.8 (18.3) | 16.8 (18.3) | 0 |
 | turn-drag-fidelity | PASS | 0 | 18.37 (18.4) | 18.67 (18.8) | 0 |
 
+</details>
 
-### 2026-12-22-9hbpem34
+<details>
+<summary>2026-12-22-9hbpem34, Mac: glass-published PASS (desk, mid, low), glass-r2 PASS (desk, mid, low)</summary>
 
 2026-12-22 00:38 UTC, Chrome 151.0.7922.34
 
@@ -1316,8 +1288,10 @@ Not measured because: display-faster-than-declared
 | mode-performance | PASS | - | 83.4 (100) | 83.4 (100) | 0 |
 | depth-drag-performance | PASS | 0 | 17.5 | 17.7 | 0 |
 
+</details>
 
-### 2026-12-22-rgnho7la
+<details>
+<summary>2026-12-22-rgnho7la, Mac: glass-published PASS (desk, mid, low), glass-r2 PASS (desk, mid, low)</summary>
 
 2026-12-22 00:27 UTC, Chrome 151.0.7922.34
 
@@ -1387,8 +1361,10 @@ Not measured because: display-faster-than-declared
 | mode-performance | PASS | - | 100 (100.1) | 100 (100.1) | 0 |
 | depth-drag-performance | PASS | 0 | 10.9 | 11.02 (15.11) | 0 |
 
+</details>
 
-### 2026-12-22-eupzl9ac
+<details>
+<summary>2026-12-22-eupzl9ac, phone: glass-published FAIL, glass-r2 FAIL</summary>
 
 2026-12-22 00:20 UTC, Chrome 159.0.8154.107
 
@@ -1414,8 +1390,10 @@ Not measured because: display-faster-than-declared
 | mode-performance | PASS | - | 88.9 (166.6) | 88.9 (166.6) | 0 (86) |
 | depth-drag-performance | FAIL | 16.5 (18.51) | 22.3 (22.86) | 44.5 | 0 |
 
+</details>
 
-### 2026-12-21-c87xofbw
+<details>
+<summary>2026-12-21-c87xofbw, phone: glass-published FAIL, glass-before FAIL</summary>
 
 2026-12-21 23:34 UTC, Chrome 159.0.8154.107
 
@@ -1441,8 +1419,10 @@ Not measured because: display-faster-than-declared
 | mode-performance | PASS | - | 177.8 (222.2) | 177.8 (222.2) | 99 (126) |
 | depth-drag-performance | FAIL | 44.9 (49.28) | 33.4 (36.68) | 44.5 (53.35) | 0 |
 
+</details>
 
-### 2026-12-09-j14z9wqf
+<details>
+<summary>2026-12-09-j14z9wqf, Mac: scroll-off PASS (desk, mid, low), scroll-rgb PASS (desk, mid, low), big-off PASS (desk, mid, low), big-on PASS (desk, mid, low), big-rgb PASS (desk, mid, low)</summary>
 
 2026-12-09 23:26 UTC, Chrome 151.0.7922.34
 
@@ -1557,8 +1537,10 @@ Not measured because: display-faster-than-declared
 | cold-load | PASS | - | 17.6 (17.7) | 33.4 (34.1) | 0 |
 | idle-observe | PASS | 0 | 17.87 (17.94) | 18.53 (18.77) | 0 |
 
+</details>
 
-### 2026-12-09-3ql0l6hr
+<details>
+<summary>2026-12-09-3ql0l6hr, Mac: idle-off PASS (desk, mid, low), idle-on PASS (desk, mid, low), idle-rgb PASS (desk, mid, low), scroll-off PASS (desk), scroll-off INVALID (mid, low), scroll-on PASS (desk), scroll-on INVALID (mid, low), scroll-rgb PASS (desk), scroll-rgb INVALID (mid, low)</summary>
 
 2026-12-09 23:10 UTC, Chrome 151.0.7922.34
 
@@ -1673,8 +1655,10 @@ Not measured because: sample-too-small
 
 Not measured because: sample-too-small
 
+</details>
 
-### 2026-12-09-0cawb67n
+<details>
+<summary>2026-12-09-0cawb67n, Mac: targets-local/vitrine.html FAIL (desk, mid), targets-local/vitrine.html PASS (ios-specs, low)</summary>
 
 2026-12-09 15:13 UTC, Chrome 151.0.7922.34
 
@@ -1712,8 +1696,10 @@ Not measured because: coverage-below-minimum
 | scroll-down | PASS | 0 (0.14) | 18.4 (18.5) | 18.7 (41.33) | 0 |
 | scroll-up | PASS | 0.14 | 18.4 (18.41) | 32.91 (33.94) | 0 |
 
+</details>
 
-### 2026-12-09-1c0cnswp
+<details>
+<summary>2026-12-09-1c0cnswp, Mac: targets-local/vitrine.html PASS (desk), targets-local/vitrine.html FAIL (ios-specs, mid, low)</summary>
 
 2026-12-09 14:32 UTC, Chrome 151.0.7922.34
 
@@ -1749,8 +1735,10 @@ Not measured because: coverage-below-minimum
 | scroll-down | FAIL | 1.76 (1.9) | 18.4 (18.5) | 103.3 (105.1) | 0 |
 | scroll-up | PASS | 0.69 | 18.4 | 86.47 (87.46) | 0 |
 
+</details>
 
-### 2026-12-09-5qoxlsl2
+<details>
+<summary>2026-12-09-5qoxlsl2, Mac: targets-local/vitrine.html PASS (desk), targets-local/vitrine.html FAIL (ios-specs, mid, low)</summary>
 
 2026-12-09 14:18 UTC, Chrome 151.0.7922.34
 
@@ -1786,8 +1774,10 @@ Not measured because: coverage-below-minimum
 | scroll-down | FAIL | 2.03 (2.42) | 18.4 (18.41) | 102.14 (107.87) | 0 |
 | scroll-up | 4 FAIL, 1 PASS | 0.83 | 18.4 (18.5) | 101.21 (103.34) | 0 |
 
+</details>
 
-### 2026-12-09-wvcd1d5h
+<details>
+<summary>2026-12-09-wvcd1d5h, Mac: vitrine FAIL (desk, ios-specs, mid, low), glass-baseline PASS (desk, ios-specs, mid, low), glass-r1 PASS (desk, ios-specs, mid, low), glass-r1-untouched-control INVALID (desk, ios-specs, mid, low)</summary>
 
 2026-12-09 13:19 UTC, Chrome 151.0.7922.34
 
@@ -1927,8 +1917,10 @@ Not measured because: never-drew-a-frame
 
 Not measured because: never-drew-a-frame
 
+</details>
 
-### 2026-12-09-6tkp986z
+<details>
+<summary>2026-12-09-6tkp986z, Mac: l0-control PASS (desk), l4-12layers PASS (desk), l4-24layers FAIL (desk), l4-36layers FAIL (desk), l4-48layers FAIL (desk)</summary>
 
 2026-12-09 11:18 UTC, Chrome 151.0.7922.34
 
@@ -1967,8 +1959,10 @@ Not measured because: never-drew-a-frame
 | cold-load | NOT-APPLICABLE | - | - | - | 0 |
 | idle-observe | FAIL | 8.59 (14.07) | 67.11 (67.25) | 213.24 (268.44) | 0 |
 
+</details>
 
-### 2026-12-09-1vmgx087
+<details>
+<summary>2026-12-09-1vmgx087, Mac: l0-control PASS (desk), l4-12layers PASS (desk), l4-24layers FAIL (desk), l4-36layers FAIL (desk), l4-48layers FAIL (desk)</summary>
 
 2026-12-09 11:13 UTC, Chrome 151.0.7922.34
 
@@ -2007,8 +2001,10 @@ Not measured because: never-drew-a-frame
 | cold-load | NOT-APPLICABLE | - | - | - | 0 |
 | idle-observe | FAIL | 13.43 (21.68) | 67.5 (99.85) | 196.04 (268.05) | 0 |
 
+</details>
 
-### 2026-12-08-tvbh52y4
+<details>
+<summary>2026-12-08-tvbh52y4, Mac: l0-control PASS (desk), l4-12layers PASS (desk), l4-24layers FAIL (desk), l4-36layers FAIL (desk), l4-48layers FAIL (desk)</summary>
 
 2026-12-08 17:58 UTC, Chrome 151.0.7922.34
 
@@ -2047,196 +2043,4 @@ Not measured because: never-drew-a-frame
 | cold-load | NOT-APPLICABLE | - | - | - | 0 |
 | idle-observe | FAIL | 1.97 (2.45) | 40.12 (41) | 50.1 (60) | 0 |
 
-
-### 2026-08-28-zwfx6isl
-
-2026-08-28 11:50 UTC, Chrome 151.0.7922.34
-
-**vitrine, Mac, desk: FAIL** (3 of 3 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | 1 PASS, 2 NOT-APPLICABLE | - | 16.7 | 16.7 | 0 |
-| scroll-down | FAIL | 11.22 (11.49) | 17.53 (17.55) | 50.31 (84.02) | 0 |
-| scroll-up | FAIL | 5.15 (5.4) | 17.37 (17.66) | 49.91 (50.33) | 0 |
-
-
-### 2026-08-28-xtow8j50
-
-2026-08-28 11:42 UTC, Chrome 151.0.7922.34
-
-**fixtures/light/, Mac, desk: PASS** (3 of 3 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | 1 NOT-APPLICABLE, 2 PASS | - | 8.85 (16.7) | 8.85 (16.7) | 0 |
-| scroll-down | PASS | 4.04 (4.22) | 17.72 (17.85) | 50.46 (50.49) | 0 |
-| scroll-up | PASS | 2.39 (3.09) | 17.82 (17.84) | 50.87 (51.22) | 0 |
-
-
-### 2026-08-28-zmgti4dy
-
-2026-08-28 11:19 UTC, Chrome 151.0.7922.34
-
-**vitrine, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | NOT-APPLICABLE | - | - | - | 0 |
-| scroll-down | FAIL | 39.48 | 9.42 | 878.95 | 0 |
-| scroll-up | FAIL | 8.81 | 9.25 | 191.7 | 0 |
-
-**glass-baseline, Mac, desk: PASS** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.2 | 33.4 | 0 |
-| mode-fidelity | NOT-APPLICABLE | - | - | - | 0 |
-| depth-drag-fidelity | PASS | 0 | 8.83 | 10.76 | 0 |
-| commit-depth | PASS | - | 41.7 | 41.7 | 0 |
-| mode-performance | PASS | - | 183.4 | 183.4 | 76 |
-| depth-drag-performance | PASS | 1.15 | 8.81 | 79.6 | 0 |
-
-**glass-r1, Mac, desk: PASS** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.2 | 33.3 | 0 |
-| mode-fidelity | NOT-APPLICABLE | - | - | - | 0 |
-| depth-drag-fidelity | PASS | 0 | 9.63 | 10.6 | 0 |
-| commit-depth | PASS | - | 16.7 | 16.7 | 0 |
-| mode-performance | PASS | - | 11.74 | 11.74 | 0 |
-| depth-drag-performance | PASS | 0.13 | 8.71 | 9.74 | 0 |
-
-**glass-r1-untouched-control, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.3 | 33.6 | 0 |
-| idle-observe | FAIL | 0 | 9 | 234.7 | 0 |
-
-
-### 2026-08-28-nh9i90gb
-
-2026-08-28 11:17 UTC, Chrome 151.0.7922.34
-
-**vitrine, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | NOT-APPLICABLE | - | - | - | 0 |
-| scroll-down | FAIL | 41.99 | 28.81 | 41.7 | 0 |
-| scroll-up | FAIL | 39.88 | 28.03 | 43.84 | 0 |
-
-**glass-baseline, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.3 | 91.7 | 19 |
-| mode-fidelity | NOT-APPLICABLE | - | - | - | 0 |
-| depth-drag-fidelity | FAIL | 95.73 | 200 | 200.1 | 5048 |
-| commit-depth | PASS | - | 200 | 200 | 150 |
-| mode-performance | FAIL | - | 592.5 | 592.5 | 533 |
-| depth-drag-performance | FAIL | 92.03 | 109.86 | 133.3 | 3557 |
-
-**glass-r1, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.1 | 75 | 3 |
-| mode-fidelity | NOT-APPLICABLE | - | - | - | 0 |
-| depth-drag-fidelity | FAIL | 94.8 | 166.7 | 166.8 | 4603 |
-| commit-depth | PASS | - | 8.4 | 8.4 | 0 |
-| mode-performance | PASS | - | 349.9 | 349.9 | 289 |
-| depth-drag-performance | FAIL | 89.1 | 83.4 | 108.3 | 2331 |
-
-**glass-r1-untouched-control, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.3 | 75 | 2 |
-| idle-observe | FAIL | 96.43 | 188.91 | 533.3 | 870 |
-
-
-### 2026-08-28-8dg16m1m
-
-2026-08-28 10:41 UTC, Chrome 151.0.7922.34
-
-**vitrine, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | NOT-APPLICABLE | - | - | - | 0 |
-| scroll-down | FAIL | 42.38 | 30.46 | 42.41 | 0 |
-| scroll-up | FAIL | 40.88 | 28.33 | 40.3 | 0 |
-
-**glass-baseline, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 8.9 | 91.7 | 20 |
-| mode-fidelity | NOT-APPLICABLE | - | - | - | 0 |
-| depth-drag-fidelity | FAIL | 95.78 | 202.83 | 208.3 | 4974 |
-| commit-depth | PASS | - | 208.2 | 208.2 | 154 |
-| mode-performance | FAIL | - | 562.45 | 562.45 | 529 |
-| depth-drag-performance | FAIL | 91.99 | 116.7 | 116.8 | 3541 |
-
-**glass-r1, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.1 | 75 | 2 |
-| mode-fidelity | NOT-APPLICABLE | - | - | - | 0 |
-| depth-drag-fidelity | FAIL | 94.8 | 166.7 | 166.8 | 4598 |
-| commit-depth | PASS | - | 158.3 | 158.3 | 108 |
-| mode-performance | PASS | - | 9.1 | 9.1 | 0 |
-| depth-drag-performance | FAIL | 89.25 | 83.4 | 91.66 | 2340 |
-
-**glass-r1-untouched-control, Mac, desk: PASS** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.2 | 75 | 2 |
-| idle-observe | PASS | 0 | 8.7 | 9.4 | 0 |
-
-
-### 2026-08-28-jues8rlz
-
-2026-08-28 10:18 UTC, Chrome 151.0.7922.34
-
-**vitrine, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | NOT-APPLICABLE | - | - | - | 0 |
-| scroll-down | FAIL | 42.14 | 30.48 | 37.17 | 0 |
-| scroll-up | FAIL | 43.64 | 29.68 | 75 | 0 |
-
-**glass-baseline, Mac, desk: INVALID** (0 of 1 runs measured)
-
-Not measured because: instrument-unavailable
-
-**glass-r1, Mac, desk: INVALID** (0 of 1 runs measured)
-
-Not measured because: instrument-unavailable
-
-**glass-r1-idle-control, Mac, desk: FAIL** (1 of 1 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | PASS | - | 9.2 | 75 | 2 |
-| idle-observe | FAIL | 96.5 | 191.99 | 550 | 890 |
-
-
-### 2026-08-28-ore14so5
-
-2026-08-28 09:59 UTC, Chrome 151.0.7922.34
-
-**fixtures/light/, Mac, desk: PASS** (5 of 5 runs measured)
-
-| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
-|---|---|---|---|---|---|
-| cold-load | NOT-APPLICABLE | - | - | - | 0 |
-| scroll-down | PASS | 0.5 (0.63) | 9.05 (9.16) | 33.26 (35.19) | 0 |
-| scroll-up | PASS | 0 | 8.88 (9.23) | 33.26 (34.39) | 0 |
-
+</details>
