@@ -391,6 +391,13 @@ is documented rather than improvised.
 Five runs per target per profile. Median is the headline, max is reported
 alongside, spread is published.
 
+**Order on a phone.** The pages take turns, and the one that goes first changes
+every round. One run goes before the real ones and is thrown away. Phone
+batches before 2026-12-24 12:00 UTC did not do this. They ran all of one page
+and then all of the next, and the very first page of a batch took about 640ms
+to open against 210ms for the rest. So in those batches the loading numbers of
+whichever page was listed first are too high.
+
 **Context mode.** Both are supported and the output records which was used.
 
 - `cold`: a fresh browser for every run. Required for any absolute number you

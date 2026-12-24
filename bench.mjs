@@ -247,49 +247,72 @@ async function main() {
       ? [deviceProfile({ cpu: args.deviceCpu, network: args.deviceNetwork ? SLOW_4G : null })]
       : profiles;
 
-    for (const target of targets) {
-      const adapter = await loadAdapter(target, REPO);
-      for (const profile of profileList) {
-        let baseline1xMs = null;
+    // The order of the runs. On a phone the pages take turns, and the one
+    // that goes first changes every round. A phone warms up during a batch,
+    // so measuring all of one page and then all of the other is not fair.
+    const plan = [];
+    for (const profile of profileList) {
+      if (args.connect) {
         for (let i = 0; i < args.runs; i++) {
-          const session =
-            shared ||
-            (args.connect
-              ? await connectBrowser({ cdpUrl: args.connect })
-              : await launchBrowser({
-                  headful: args.headful,
-                  softwareGl: args.softwareGl,
-                  profile,
-                }));
-          if (!browserMeta) browserMeta = session.meta;
-          try {
-            if (baseline1xMs === null && !args.connect) {
-              baseline1xMs = await measureBaseline1x(session.browser, server);
-            }
-            process.stdout.write(
-              `  ${target.label} / ${profile.id} / run ${i + 1} of ${args.runs} ... `
-            );
-            const r = await runOne({
-              browser: session.browser,
-              target,
-              profile,
-              adapter,
-              instrumentIds,
-              primary: args.primary,
-              baseline1xMs,
-              runIndex: i,
-            });
-            r.provenance.baseline1xMs = baseline1xMs;
-            runs.push(r);
-            console.log(
-              r.status === 'MEASURED'
-                ? `${r.verdict} (driver ${r.driver})`
-                : `INVALID: ${r.invalidReasons.join(', ')}`
-            );
-          } finally {
-            if (!shared) await session.close();
-          }
+          const round = targets.map((target) => ({ target, profile, i }));
+          plan.push(...(i % 2 ? round.reverse() : round));
         }
+      } else {
+        for (const target of targets) for (let i = 0; i < args.runs; i++) plan.push({ target, profile, i });
+      }
+    }
+    // The first page a phone opens in a batch has to set up its connection
+    // first. On 2026-12-24 that took about 640ms against 210ms for every page
+    // after it, and it always hit whichever build was listed first. So one
+    // run goes before the real ones and is thrown away.
+    if (args.connect && plan.length) plan.unshift({ ...plan[0], warmUp: true });
+
+    const adapters = new Map(), baselines = new Map();
+    for (const { target, profile, i, warmUp } of plan) {
+      if (!adapters.has(target)) adapters.set(target, await loadAdapter(target, REPO));
+      const cell = `${targets.indexOf(target)} ${profile.id}`;
+      const session =
+        shared ||
+        (await launchBrowser({
+          headful: args.headful,
+          softwareGl: args.softwareGl,
+          profile,
+        }));
+      if (!browserMeta) browserMeta = session.meta;
+      try {
+        if (!baselines.has(cell) && !args.connect) {
+          baselines.set(cell, await measureBaseline1x(session.browser, server));
+        }
+        const baseline1xMs = baselines.get(cell) ?? null;
+        process.stdout.write(
+          warmUp
+            ? '  warm-up, not counted ... '
+            : `  ${target.label} / ${profile.id} / run ${i + 1} of ${args.runs} ... `
+        );
+        const r = await runOne({
+          browser: session.browser,
+          target,
+          profile,
+          adapter: adapters.get(target),
+          instrumentIds,
+          primary: args.primary,
+          baseline1xMs,
+          runIndex: i,
+        });
+        if (warmUp) {
+          console.log('done');
+          continue;
+        }
+        r.provenance.baseline1xMs = baseline1xMs;
+        r.provenance.orderInBatch = runs.length + 1;
+        runs.push(r);
+        console.log(
+          r.status === 'MEASURED'
+            ? `${r.verdict} (driver ${r.driver})`
+            : `INVALID: ${r.invalidReasons.join(', ')}`
+        );
+      } finally {
+        if (!shared) await session.close();
       }
     }
     if (shared) await shared.close();
