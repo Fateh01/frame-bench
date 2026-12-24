@@ -40,7 +40,7 @@ result. It is not a pass and not a fail.
 | balloon-next | The first Balloon with my own renderer. It became Balloon |
 | balloon-old, balloon | Balloon while it still used three.js |
 | balloon-now | Balloon as it is on GitHub |
-| thickness-, camera-, before and after | Balloon around one change: the thickness slider, then the camera |
+| thickness-, camera-, controls-, before and after | Balloon around one change: the thickness slider, the camera, the controls |
 | glass-published, glass-r1 | The glass text I published before Balloon |
 | glass-baseline, glass-before | That glass text before I made it faster |
 | glass-r2, glass-r2b, glass-r2b-fixed | Steps between that glass text and Balloon, never published |

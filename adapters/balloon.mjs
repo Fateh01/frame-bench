@@ -70,5 +70,22 @@ export default {
       kind: 'transient',
       expression: 'await window.Balloon.setText("Quickly"); ' + DRAWN + ' return window.Balloon.report().lastBuildMs;',
     },
+    // Opening the controls. It waits for the panel to finish fading in, so
+    // the next phase starts on a page that is standing still.
+    {
+      name: 'controls-open',
+      kind: 'transient',
+      expression: 'document.querySelector("#fab").click(); ' + DRAWN + ' await new Promise((r) => setTimeout(r, 250)); return document.body.className;',
+    },
+    // The same thickness drag, but through the page's own slider with the
+    // controls open, which is how people do it. The panel is drawn over the
+    // letters, so this costs more than thickness-drag.
+    {
+      name: 'slider-controls-open',
+      kind: 'steady',
+      expression:
+        'const el = document.querySelector("#c_depth");' +
+        drive('el.value = base * (1 + 0.35 * Math.sin(t / 900)); el.dispatchEvent(new Event("input", { bubbles: true }));'),
+    },
   ],
 };

@@ -20,7 +20,7 @@ result. It is not a pass and not a fail.
 | balloon-next | The first Balloon with my own renderer. It became Balloon |
 | balloon-old, balloon | Balloon while it still used three.js |
 | balloon-now | Balloon as it is on GitHub |
-| thickness-, camera-, before and after | Balloon around one change: the thickness slider, then the camera |
+| thickness-, camera-, controls-, before and after | Balloon around one change: the thickness slider, the camera, the controls |
 | glass-published, glass-r1 | The glass text I published before Balloon |
 | glass-baseline, glass-before | That glass text before I made it faster |
 | glass-r2, glass-r2b, glass-r2b-fixed | Steps between that glass text and Balloon, never published |
@@ -32,6 +32,7 @@ result. It is not a pass and not a fail.
 
 | When (UTC) | Run | Where | Result |
 |---|---|---|---|
+| 2026-12-24 09:14 | 2026-12-24-kaycn03r | phone | controls-before FAIL, controls-after FAIL |
 | 2026-12-24 08:45 | 2026-12-24-wvch1tb8 | phone | balloon-old FAIL, balloon-now PASS |
 | 2026-12-24 08:04 | 2026-12-24-r6owqq3w | phone | camera-before FAIL, camera-after PASS |
 | 2026-12-24 07:11 | 2026-12-24-acvhud0i | phone | thickness-before PASS, thickness-after PASS |
@@ -117,6 +118,41 @@ worth much.
 Click a run to open it.
 
 <!-- newest details below this line -->
+
+<details>
+<summary>2026-12-24-kaycn03r, phone: controls-before FAIL, controls-after FAIL</summary>
+
+2026-12-24 09:14 UTC, Chrome 159.0.8154.112
+
+**controls-before, phone: FAIL** (3 of 3 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 66.6 (66.7) | 66.6 (66.7) | 22 (36) |
+| thickness-drag | PASS | 0.51 (0.76) | 19.32 (19.43) | 33.4 (33.6) | 0 |
+| thickness-release | PASS | - | 81.65 (81.97) | 81.65 (81.97) | 0 |
+| turn-first | PASS | - | 16.7 | 16.7 | 0 |
+| turn-drag | PASS | 0 | 19.12 (19.23) | 23.15 (23.5) | 0 |
+| rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
+| new-word | PASS | - | 16.8 (33.3) | 16.8 (33.3) | 0 |
+| controls-open | PASS | - | 80.85 (83.3) | 80.85 (83.3) | 0 |
+| slider-controls-open | 1 FAIL, 2 PASS | 2.56 (4.08) | 18.72 (18.74) | 71.28 (110.07) | 0 |
+
+**controls-after, phone: FAIL** (3 of 3 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 50.1 (66.8) | 50.1 (66.8) | 18 (19) |
+| thickness-drag | 2 PASS, 1 FAIL | 0.26 (2.05) | 19.46 (21.74) | 35.13 (50) | 0 |
+| thickness-release | PASS | - | 86.07 (326.09) | 86.07 (326.09) | 0 |
+| turn-first | PASS | - | 16.7 | 16.7 | 0 |
+| turn-drag | 2 PASS, 1 FAIL | 0.26 (7.9) | 19.62 (28.24) | 26.55 (59.74) | 0 (6) |
+| rest-after-turn | PASS | - | 16.8 | 16.8 | 0 |
+| new-word | PASS | - | 16.8 (33.3) | 16.8 (33.3) | 0 |
+| controls-open | PASS | - | 66.8 (116.7) | 66.8 (116.7) | 0 (25) |
+| slider-controls-open | 2 PASS, 1 FAIL | 0.26 (1.53) | 19.35 (20.91) | 31.18 (36.58) | 0 |
+
+</details>
 
 <details>
 <summary>2026-12-24-wvch1tb8, phone: balloon-old FAIL, balloon-now PASS</summary>
