@@ -1,21 +1,74 @@
 // Adapter for Balloon Type (balloon.html).
 //
-// The same phases as adapters/glass-view.mjs, in the same order, with the
-// component's names swapped: window.Balloon and BALLOON_CONFIG instead of
-// window.Glass and GLASS_CONFIG. Generating it from that adapter, rather
-// than copying it, keeps the two from drifting apart, so a Balloon run
-// still lines up phase for phase with a run of the published glass build.
+// Drives the page through window.Balloon, the same calls its own sliders
+// make. There used to be two modes, fidelity and performance, and this
+// file switched between them. Performance mode is gone, so these phases
+// only measure the page as it opens. They work on the old builds too,
+// which open in fidelity, so an old build and a new one can run in the
+// same batch, phase for phase.
+//
+// Numbers from this version do not line up with older Balloon results or
+// with the glass adapters: the phases are different.
+//
+// Ready and settle come from glass.mjs, where the reasons are written down.
+// The page draws nothing while idle, so every steady phase has to keep
+// changing something for its whole window.
 
-import view from './glass-view.mjs';
+import glass from './glass.mjs';
 
-const swap = (s) => (typeof s === 'string'
-  ? s.replace(/window\.Glass\b/g, 'window.Balloon').replace(/GLASS_CONFIG/g, 'BALLOON_CONFIG')
-  : s);
+const STEADY_MS = 6500;
+// A call resolves before its result is on screen. Two frames later it is,
+// so the frame that shows the change is inside the window.
+const DRAWN = 'await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));';
+
+const drive = (body) => `
+  const t0 = performance.now(), base = window.Balloon.config.depth;
+  let steps = 0;
+  while (performance.now() - t0 < ${STEADY_MS}) {
+    const t = performance.now() - t0;
+    ${body}
+    steps++;
+    await new Promise((r) => requestAnimationFrame(r));
+  }
+  return { steps, pixelRatio: window.Balloon.report().pixelRatio };
+`;
 
 export default {
-  ...view,
+  ...glass,
   id: 'balloon',
-  ready: swap(view.ready),
-  detect: swap(view.detect),
-  phases: view.phases.map((p) => ({ ...p, expression: swap(p.expression) })),
+  ready: glass.ready.replace(/window\.Glass\b/g, 'window.Balloon'),
+  detect:
+    'typeof window.Balloon === "object" && typeof window.Balloon.setView === "function" && typeof window.BALLOON_CONFIG === "object"',
+  phases: [
+    // Dragging the thickness slider.
+    { name: 'thickness-drag', kind: 'steady', expression: drive('window.Balloon.previewDepth(base * (1 + 0.35 * Math.sin(t / 900)));') },
+    // Letting go of it: the exact letters get built. The call comes back
+    // before they are, so this waits until no build is running.
+    {
+      name: 'thickness-release',
+      kind: 'transient',
+      expression: 'await window.Balloon.commitDepth(window.Balloon.config.depth * 1.25); while (window.Balloon.report().building) await new Promise((r) => requestAnimationFrame(r)); ' + DRAWN + ' return window.Balloon.report().lastBuildMs;',
+    },
+    // The first turn away from straight on.
+    {
+      name: 'turn-first',
+      kind: 'transient',
+      expression: 'await window.Balloon.setView({ rotX: -10, rotY: 25 }); ' + DRAWN + ' return JSON.stringify(window.Balloon.report().view);',
+    },
+    // Turning the word, up to 40 degrees each way, so the sides show.
+    { name: 'turn-drag', kind: 'steady', expression: drive('window.Balloon.setView({ rotX: 15 * Math.sin(t / 1000), rotY: 40 * Math.sin(t / 700) });') },
+    // When movement stops, one frame is drawn at full resolution. It is
+    // the slowest frame a visitor gets, so it has its own window.
+    {
+      name: 'rest-after-turn',
+      kind: 'transient',
+      expression: 'await new Promise((r) => setTimeout(r, 450)); ' + DRAWN + ' return window.Balloon.report().pixelRatio;',
+    },
+    // Typing a new word: every letter in it has to be built.
+    {
+      name: 'new-word',
+      kind: 'transient',
+      expression: 'await window.Balloon.setText("Quickly"); ' + DRAWN + ' return window.Balloon.report().lastBuildMs;',
+    },
+  ],
 };
