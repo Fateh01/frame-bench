@@ -32,6 +32,7 @@ result. It is not a pass and not a fail.
 
 | When (UTC) | Run | Where | Result |
 |---|---|---|---|
+| 2026-12-24 08:45 | 2026-12-24-wvch1tb8 | phone | balloon-old FAIL, balloon-now PASS |
 | 2026-12-24 08:04 | 2026-12-24-r6owqq3w | phone | camera-before FAIL, camera-after PASS |
 | 2026-12-24 07:11 | 2026-12-24-acvhud0i | phone | thickness-before PASS, thickness-after PASS |
 | 2026-12-24 04:05 | 2026-12-24-e0onxsg8 | phone | balloon-old FAIL, balloon-next PASS |
@@ -116,6 +117,37 @@ worth much.
 Click a run to open it.
 
 <!-- newest details below this line -->
+
+<details>
+<summary>2026-12-24-wvch1tb8, phone: balloon-old FAIL, balloon-now PASS</summary>
+
+2026-12-24 08:45 UTC, Chrome 159.0.8154.112
+
+**balloon-old, phone: FAIL** (5 of 5 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 66.8 (100) | 66.8 (100) | 29 (56) |
+| thickness-drag | PASS | 1.02 (1.54) | 18.45 (19.79) | 42.31 (85.02) | 0 |
+| thickness-release | FAIL | - | 881.46 (1016.29) | 881.46 (1016.29) | 0 |
+| turn-first | PASS | - | 16.8 | 16.8 | 0 |
+| turn-drag | 2 FAIL, 3 PASS | 1.02 (2.05) | 19.87 (22.62) | 40.26 (70.78) | 0 |
+| rest-after-turn | PASS | - | 16.8 | 83.3 (100) | 52 (75) |
+| new-word | PASS | - | 16.8 | 33.3 (33.4) | 0 |
+
+**balloon-now, phone: PASS** (5 of 5 runs measured)
+
+| Part | Result | Dropped % | 95% of frames under, ms | Worst frame, ms | Blocked, ms |
+|---|---|---|---|---|---|
+| cold-load | PASS | - | 66.6 (100) | 66.6 (100) | 7 (55) |
+| thickness-drag | PASS | 0.26 | 19.22 (19.85) | 33.3 (33.4) | 0 |
+| thickness-release | PASS | - | 79.33 (96.36) | 79.33 (96.36) | 0 |
+| turn-first | PASS | - | 16.7 | 16.7 | 0 |
+| turn-drag | PASS | 0.26 (0.51) | 19.42 (19.83) | 25.55 (27.91) | 0 |
+| rest-after-turn | PASS | - | 16.7 (16.8) | 16.7 (16.8) | 0 |
+| new-word | PASS | - | 16.7 (33.4) | 16.7 (33.4) | 0 |
+
+</details>
 
 <details>
 <summary>2026-12-24-r6owqq3w, phone: camera-before FAIL, camera-after PASS</summary>
